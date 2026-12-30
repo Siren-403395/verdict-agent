@@ -1,0 +1,62 @@
+{
+  "agent_name": "verdict-agent",
+  "eval_protocol": "stream-json",
+  "trace_header_env": "FORNAX_TRACE_HEADERS",
+  "metrics": [
+    {
+      "name": "culprit_accuracy",
+      "display_name": "真凶命中率",
+      "direction": "higher_is_better",
+      "role": "primary",
+      "unit": "%",
+      "threshold": 0.85
+    },
+    {
+      "name": "composite_score_avg",
+      "display_name": "综合探案质量分",
+      "direction": "higher_is_better",
+      "role": "primary",
+      "unit": "pt",
+      "threshold": 82.0
+    },
+    {
+      "name": "evidence_f1_avg",
+      "display_name": "关键证据链 F1",
+      "direction": "higher_is_better",
+      "role": "primary",
+      "unit": "%",
+      "threshold": 0.78
+    },
+    {
+      "name": "guardrail_accuracy",
+      "display_name": "护栏集防误判率",
+      "direction": "higher_is_better",
+      "role": "gate",
+      "unit": "%",
+      "threshold": 0.90
+    },
+    {
+      "name": "format_valid_rate",
+      "display_name": "结案 JSON 合法率",
+      "direction": "higher_is_better",
+      "role": "gate",
+      "unit": "%",
+      "threshold": 1.0
+    },
+    {
+      "name": "avg_steps",
+      "display_name": "平均调查步数",
+      "direction": "lower_is_better",
+      "role": "efficiency",
+      "unit": "steps",
+      "threshold": 11.0
+    },
+    {
+      "name": "avg_tokens",
+      "display_name": "平均 Token 消耗",
+      "direction": "lower_is_better",
+      "role": "efficiency",
+      "unit": "tokens"
+    }
+  ]
+}

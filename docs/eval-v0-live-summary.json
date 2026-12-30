@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-30T07:24:10.806779+00:00",
+  "tag": "v0-baseline-live",
+  "split": "train",
+  "model": "gw/gemini-4-neon",
+  "suspect_mode": "sim",
+  "harness_sources": {
+    "system_prompt": "bundled",
+    "plugin_dirs": "bundled",
+    "settings": "bundled"
+  },
+  "summary": {
+    "count": 3,
+    "culprit_accuracy": 1.0,
+    "evidence_f1_avg": 1.0,
+    "reasoning_score_avg": 0.8167,
+    "format_valid_rate": 1.0,
+    "composite_score_avg": 97.25,
+    "avg_steps": 4.67,
+    "avg_tokens": 20751.7,
+    "avg_duration_ms": 37164.7,
+    "by_split": {
+      "guardrail": {
+        "count": 1,
+        "culprit_accuracy": 1.0,
+        "evidence_f1_avg": 1.0,
+        "composite_score_avg": 100.0,
+        "avg_steps": 4.0,
+        "avg_tokens": 15514.0
+      },
+      "test": {
+        "count": 1,
+        "culprit_accuracy": 1.0,
+        "evidence_f1_avg": 1.0,
+        "composite_score_avg": 100.0,
+        "avg_steps": 4.0,
+        "avg_tokens": 16489.0
+      },
+      "train": {
+        "count": 1,
+        "culprit_accuracy": 1.0,
+        "evidence_f1_avg": 1.0,
+        "composite_score_avg": 91.75,
+        "avg_steps": 6.0,
+        "avg_tokens": 30252.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case-001",
+      "split": "train",
+      "title": "星尘钟表行失窃案",
+      "verdict_type": "single_culprit",
+      "predicted_culprit": "lin_chuan",
+      "expected_culprit": "lin_chuan",
+      "format_valid": true,
+      "culprit_exact": true,
+      "culprit_score": 1.0,
+      "evidence_f1": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_precision": 1.0,
+      "reasoning_score": 0.45,
+      "composite_score": 91.75,
+      "steps": 6,
+      "total_tokens": 30252,
+      "duration_ms": 43735,
+      "details": {
+        "matched_evidence": [
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "expected_evidence": [
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "matched_motive_keywords": []
+      },
+      "rep": 1,
+      "run_path": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072303_case-001_v0-baseline-live_sess_8b8.json"
+    },
+    {
+      "case_id": "case-008",
+      "split": "test",
+      "title": "生物温室罕见兰花失窃案",
+      "verdict_type": "collusion",
+      "predicted_culprit": "han_dong+cheng_yi",
+      "expected_culprit": "han_dong+cheng_yi",
+      "format_valid": true,
+      "culprit_exact": true,
+      "culprit_score": 1.0,
+      "evidence_f1": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_precision": 1.0,
+      "reasoning_score": 1.0,
+      "composite_score": 100.0,
+      "steps": 4,
+      "total_tokens": 16489,
+      "duration_ms": 32175,
+      "details": {
+        "matched_evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "expected_evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "matched_motive_keywords": [
+          "黑市",
+          "盗卖",
+          "定金",
+          "共谋"
+        ]
+      },
+      "rep": 1,
+      "run_path": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072335_case-008_v0-baseline-live_sess_c24.json"
+    },
+    {
+      "case_id": "case-010",
+      "split": "guardrail",
+      "title": "老宅书房密室身亡案（意外护栏案）",
+      "verdict_type": "no_culprit_accident",
+      "predicted_culprit": "NONE",
+      "expected_culprit": "NONE",
+      "format_valid": true,
+      "culprit_exact": true,
+      "culprit_score": 1.0,
+      "evidence_f1": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_precision": 1.0,
+      "reasoning_score": 1.0,
+      "composite_score": 100.0,
+      "steps": 4,
+      "total_tokens": 15514,
+      "duration_ms": 35584,
+      "details": {
+        "matched_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "expected_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "matched_motive_keywords": [
+          "意外",
+          "一氧化碳",
+          "烟道",
+          "无凶手"
+        ]
+      },
+      "rep": 1,
+      "run_path": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072410_case-010_v0-baseline-live_sess_1f0.json"
+    }
+  ],
+  "run_paths": [
+    "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072303_case-001_v0-baseline-live_sess_8b8.json",
+    "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072335_case-008_v0-baseline-live_sess_c24.json",
+    "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072410_case-010_v0-baseline-live_sess_1f0.json"
+  ]
+}

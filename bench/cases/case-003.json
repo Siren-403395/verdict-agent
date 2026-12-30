@@ -1,0 +1,156 @@
+{
+  "case_id": "case-003",
+  "split": "train",
+  "title": "云端机房代码泄密案",
+  "difficulty": "standard",
+  "category": "log_credential_spoofing",
+  "setting": "极光科技核心算法研发区",
+  "incident_time": "2026-11-19 01:10–01:40",
+  "brief": "凌晨 01:22，公司核心推理引擎源码包（4.2GB）被从内网构建服务器导出到外部对象存储。审计日志显示操作账号是高级工程师顾泽的工号，但顾泽坚称自己当晚在医院陪护母亲。",
+  "locations": [
+    {
+      "id": "server_bay",
+      "name": "核心构建机房",
+      "description": "需要门禁卡 + 物理 USB Key 才能插盘导出。"
+    },
+    {
+      "id": "dev_floor",
+      "name": "研发 12 层工位区",
+      "description": "顾泽、宋瑶、陆明三人工位相邻。"
+    },
+    {
+      "id": "security_desk",
+      "name": "安保与 VPN 审计台",
+      "description": "记录 VPN 拨号、门禁与 SSH 登录日志。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "构建机 SSH 审计日志",
+      "location": "security_desk",
+      "initial": true,
+      "summary": "01:18 账号 guze 通过内网跳板机登录构建服务器，01:22 执行打包外传脚本。",
+      "forensic": {
+        "network": "该次 SSH 会话的源 MAC 地址属于研发 12 层会议室便携网口，而不是顾泽笔记本的 MAC；并且使用了 01:12 在机房本机生成的临时密钥。"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "医院急诊缴费单与停车记录",
+      "location": "dev_floor",
+      "initial": true,
+      "summary": "顾泽提交了 00:45–02:30 在市中心医院的停车和缴费凭证。",
+      "forensic": {
+        "authenticity": "医院电子票据验真通过，且 01:20 医院缴费窗口监控拍到顾泽本人刷卡，顾泽拥有完整不在场证明。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "机房应急门手动刷卡日志",
+      "location": "server_bay",
+      "initial": false,
+      "summary": "01:08 运维主管陆明的工卡刷开过机房门，01:15 离开。",
+      "forensic": {
+        "access": "机房内网记录显示 01:10–01:14 陆明插拔了维护终端，并以 root 权限给顾泽账号写入了一枚临时 SSH 公钥（随即在 01:25 删除了历史命令）。"
+      }
+    },
+    {
+      "id": "E4",
+      "name": "顾泽工位抽屉里的备份加密狗",
+      "location": "dev_floor",
+      "initial": false,
+      "summary": "顾泽的备用 USB Key 仍在抽屉里，但外壳有刚插拔过的划痕。",
+      "forensic": {
+        "usb_log": "USB Key 内置计数器显示 01:12 被使用过一次；抽屉钥匙仅顾泽本人和行政/运维应急钥匙柜有备份，01:05 应急钥匙柜被陆明刷卡打开过。"
+      }
+    },
+    {
+      "id": "E5",
+      "name": "竞品猎头加密聊天截图（打印残页）",
+      "location": "server_bay",
+      "initial": false,
+      "summary": "碎纸机卡纸槽里留有一角纸片：「……确认收到引擎包即付 80 万 USDT，记住嫁祸给核心 owner」。",
+      "forensic": {
+        "printer": "残页底部的微点打印水印追溯到 12 层 3 号打印机，打印任务提交者为账号 luming。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "gu_ze",
+      "name": "顾泽",
+      "role": "核心算法工程师（29岁）",
+      "avatar_color": "#38bdf8",
+      "initial_statement": "日志虽然写着我的名字，但我整晚都在医院陪我妈打点滴！我电脑关在背包里带去了医院，根本不可能导出源码。",
+      "persona": "焦急委屈，配合提供医院证明和设备。",
+      "secrets": "之前和产品经理吵过架吐槽想跳槽，容易让人怀疑，但这次完全是被嫁祸。",
+      "lies": [],
+      "crack_evidence": [
+        "E2"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "提到前天陆明问过他备用 USB Key 放哪，说要做合规盘点。"
+    },
+    {
+      "id": "lu_ming",
+      "name": "陆明",
+      "role": "基础设施运维主管（35岁）",
+      "avatar_color": "#ef4444",
+      "initial_statement": "01:08 我去机房只是处理空调告警，5 分钟就走了。SSH 日志清清楚楚写着 guze，你们别被他的医院票据糊弄，说不定是他提前写好了定时脚本。",
+      "persona": "沉稳老练，懂技术话术，故意拿「定时任务/远程登录」误导调查方向。",
+      "secrets": "因炒币爆仓接受竞品 80 万 USDT 买通，01:05 拿应急钥匙偷用顾泽备用 USB Key，01:08 进机房注入临时 SSH 密钥并借顾泽身份导出源码。",
+      "lies": [
+        {
+          "claim": "进机房只修了空调，没碰构建服务器",
+          "contradicted_by": [
+            "E3"
+          ]
+        },
+        {
+          "claim": "可能是顾泽远程或定时脚本干的",
+          "contradicted_by": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "claim": "没碰过顾泽抽屉或 USB Key",
+          "contradicted_by": [
+            "E4"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "面对 root 注入临时密钥日志、应急钥匙柜刷卡记录及打印机微点水印，放弃狡辩承认受贿泄密并嫁祸顾泽。"
+    },
+    {
+      "id": "song_yao",
+      "name": "宋瑶",
+      "role": "测试负责人（27岁）",
+      "avatar_color": "#10b981",
+      "initial_statement": "我加班到 00:55 才走，走之前看到陆明还在茶水间泡咖啡，说今晚要值守机房升级。",
+      "persona": "直率，有条理。",
+      "secrets": "半夜偷偷用公司 GPU 跑过个人开源小模型，担心被查所以一开始没说自己加班到 00:55 之后其实 01:06 回来拿过充电器。",
+      "lies": [
+        {
+          "claim": "00:55 离开后就没回过 12 层",
+          "contradicted_by": [
+            "E4"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E4"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "承认 01:06 返回拿充电器时撞见陆明正从应急钥匙柜前快步走向顾泽工位。"
+    }
+  ]
+}

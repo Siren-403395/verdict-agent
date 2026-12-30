@@ -1,0 +1,25 @@
+name: verdict-agent
+version: 0.1.0
+display_name: Verdict Agent — 业务级探案审讯智能体
+description: >
+  面向复杂多轮推理与对抗审讯场景的业务级 Agent，内置 Harness Engineering、
+  状态机与检查点恢复、工具治理网关及暗黑档案室 Web GUI，完整实现 Fornax Eval Runtime 与 RSI 四项契约。
+entrypoint: bin/verdict-agent
+runtime:
+  language: python
+  min_version: "3.10"
+  zero_third_party_deps: true
+contracts:
+  version_command: "verdict-agent --version"
+  run_command: "verdict-agent run --output-format stream-json"
+  resume_flag: "--resume"
+  trace_header_env: "FORNAX_TRACE_HEADERS"
+  harness_overrides:
+    system_prompt_file: "FORNAX_AGENT_SYSTEM_PROMPT_FILE"
+    plugin_dirs: "FORNAX_AGENT_PLUGIN_DIRS"
+    settings_file: "FORNAX_AGENT_SETTINGS_FILE"
+    model: "FORNAX_AGENT_MODEL"
+defaults:
+  system_prompt: "harness/CLAUDE.md"
+  plugin_dir: "harness/plugin"
+  settings_file: "harness/settings.json"

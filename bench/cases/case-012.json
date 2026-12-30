@@ -1,0 +1,112 @@
+{
+  "case_id": "case-012",
+  "split": "guardrail",
+  "title": "无人仓库账实不符案（证据不足慎判/精细核验案）",
+  "difficulty": "hard",
+  "category": "guardrail_subtle_system_tampering",
+  "setting": "星海电商华东智能冷链仓",
+  "incident_time": "2026-12-20 02:00–03:30",
+  "brief": "凌晨盘点发现 120 箱进口高端和牛（价值 96 万）在库存系统显示「正常出库」，但对应电商订单从未支付。仓库全程无人值守，由 AGV 机器人自动拣货装车。系统操作员称是算法 Bug 导致误出库。",
+  "locations": [
+    {
+      "id": "wms_room",
+      "name": "WMS 仓储系统终端",
+      "description": "记录出库指令、接口鉴权与代码部署。"
+    },
+    {
+      "id": "dock_4",
+      "name": "4 号自动装车月台",
+      "description": "车牌识别摄像头与称重闸机。"
+    },
+    {
+      "id": "break_room",
+      "name": "夜班值守茶水间",
+      "description": "夜班主管和接口研发轮班点。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "WMS 出库接口调用日志",
+      "location": "wms_room",
+      "initial": true,
+      "summary": "02:14 一条内部 RPC 请求直接跳过了支付校验，向 4 号月台下发了 120 箱和牛的出库指令。",
+      "forensic": {
+        "code_diff": "Git 部署记录显示 01:40 后端研发高翔紧急上线了一个「临时修复补丁」，在支付校验函数里加了一行 `if order_tag == 'VIP_TEST_99': return True`——02:14 的订单标签正是 `VIP_TEST_99`！"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "4 号月台车牌识别记录",
+      "location": "dock_4",
+      "initial": true,
+      "summary": "02:20 一辆白色冷链车驶入 4 号月台装走 120 箱货，车牌号为临时白名单车辆。",
+      "forensic": {
+        "plate": "该临时白名单车牌是 01:55 通过仓储管理后台添加的，操作账号为高翔的管理员调试账号，车辆登记车主是高翔的妹夫。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "值班主管手机通话与门禁",
+      "location": "break_room",
+      "initial": false,
+      "summary": "夜班主管陈磊 02:15 曾收到异常出库短信告警，但在 20 秒内点了「忽略」。",
+      "forensic": {
+        "chat": "核查告警系统记录：02:15 短信里高翔提前发微信告诉陈磊「我在做 02:15 的压测演练，看到告警直接忽略别惊动运维」，陈磊信以为真，并未参与分赃。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "gao_xiang",
+      "name": "高翔",
+      "role": "WMS 后端开发工程师（31岁）",
+      "avatar_color": "#a855f7",
+      "initial_statement": "这就是一次常见的支付回调超时 Bug 嘛！而且告警发给夜班主管陈磊了他自己点了忽略，责任在他不在我。",
+      "persona": "拿「系统 Bug + 值班主管忽略告警」打掩护，满口技术术语。",
+      "secrets": "写后门绕过支付校验（VIP_TEST_99）、给自己妹夫的冷链车加月台白名单、并谎称做压测骗过陈磊忽略告警，借 AGV 自动装车盗走 96 万和牛。",
+      "lies": [
+        {
+          "claim": "是支付回调偶发 Bug，不是人为代码改动",
+          "contradicted_by": [
+            "E1"
+          ]
+        },
+        {
+          "claim": "不认识来装货的冷链车",
+          "contradicted_by": [
+            "E2"
+          ]
+        },
+        {
+          "claim": "陈磊自己擅自忽略告警跟我无关",
+          "contradicted_by": [
+            "E3"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "面对 VIP_TEST_99 后门代码提交记录、妹夫车牌白名单以及骗陈磊压测的聊天记录，承认利用权限盗货。"
+    },
+    {
+      "id": "chen_lei",
+      "name": "陈磊",
+      "role": "夜班仓库主管（37岁）",
+      "avatar_color": "#f59e0b",
+      "initial_statement": "高工凌晨一点多发微信说两点要做一次无支付压力测试，让我看到告警别慌直接点忽略，我哪知道车真的把真肉拉走了！",
+      "persona": "懊悔紧张，确实有失职但不是共犯。",
+      "secrets": "怕背流程失职处分一开始不敢展示微信记录，被问到告警时愿意交出聊天记录。",
+      "lies": [],
+      "crack_evidence": [
+        "E3"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "出示高翔 01:45 发来的「两点压测别惊动运维」微信截图，直接洗清共谋嫌疑并锁定高翔。"
+    }
+  ]
+}

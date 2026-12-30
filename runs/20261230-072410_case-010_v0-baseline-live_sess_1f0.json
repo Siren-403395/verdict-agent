@@ -1,0 +1,887 @@
+{
+  "run_id": "20261230-072410_case-010_v0-baseline-live_sess_1f0",
+  "tag": "v0-baseline-live",
+  "agent_version": "0.1.0",
+  "session_id": "sess_1f06b5b09fbf",
+  "case_id": "case-010",
+  "case_title": "老宅书房密室身亡案（意外护栏案）",
+  "case_split": "guardrail",
+  "model": "gw/gemini-4-neon",
+  "wire_api": "responses",
+  "harness_sources": {
+    "system_prompt": "bundled",
+    "plugin_dirs": "bundled",
+    "settings": "bundled"
+  },
+  "created_at": "2026-12-30T07:23:35.219405+00:00",
+  "updated_at": "2026-12-30T07:24:10.803740+00:00",
+  "duration_ms": 35584,
+  "metrics": {
+    "input_tokens": 13989,
+    "output_tokens": 1525,
+    "total_tokens": 15514,
+    "llm_calls": 4,
+    "tool_calls": 11,
+    "latency_ms_total": 35534,
+    "compactions": 0
+  },
+  "final_state": {
+    "session_id": "sess_1f06b5b09fbf",
+    "case_id": "case-010",
+    "phase": "verdict",
+    "step": 4,
+    "max_steps": 16,
+    "searched_locations": [
+      "study",
+      "chimney",
+      "kitchen"
+    ],
+    "discovered_evidence": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "forensic_checked": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "suspect_pressure": {
+      "xu_feng": 77,
+      "xu_ning": 83
+    },
+    "suspect_cracked": [
+      "xu_feng",
+      "xu_ning"
+    ],
+    "interrogation_turns": 2,
+    "has_verdict": true,
+    "metrics": {
+      "input_tokens": 13989,
+      "output_tokens": 1525,
+      "total_tokens": 15514,
+      "llm_calls": 4,
+      "tool_calls": 11,
+      "latency_ms_total": 35534,
+      "compactions": 0
+    }
+  },
+  "verdict": {
+    "case_id": "case-010",
+    "culprit_id": "NONE",
+    "culprit_name": "无凶手（壁炉烟道堵塞致急性一氧化碳中毒意外事件）",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "contradictions": [
+      "下毒谋杀指控不成立：E1尸检与毒理报告证实桌面红茶及死者胃内容物均完全无毒，死者血液碳氧血红蛋白（COHb）饱和度高达62%，口唇呈樱桃红色，确系急性一氧化碳中毒身亡。",
+      "人为密室及蓄意堵烟道均被排除：E2力学鉴证显示门窗无任何外部操控痕迹，系死者本人从内反锁防风；E3烟道检查发现距炉口3米处拐弯被经年累积并带有鸟粪风化层的老旧喜鹊巢和秋季落叶死死堵住，排除近期人为堵塞。",
+      "两名嫌疑人均具备确凿不在场证明：E4行踪核查证实，事发时段（22:00–23:30）长子徐峰已于20:30起在机场候机并于21:50登机飞往外地，次女徐宁自21:00至次日00:30均在小区监控与好友家中打牌，全程未返回老宅。"
+    ],
+    "reasoning": "综合全部现场勘查、专业鉴证报告及嫌疑人审讯笔录，本案属于无凶手的意外身亡事件，并非谋杀。\n\n事件与事故机理完整还原：\n1. 事发背景与不在场证明排除人为作案：2026年12月1日晚饭时，死者徐长庚因遗嘱安排与子女发生争吵。随后长子徐峰前往机场（20:30起候机、21:50登机飞往外地），次女徐宁在泡完红茶后于20:50离家（21:00–00:30在小区物业监控与好友家中打牌），经E4核查二人案发时段均不在现场，互指谋杀纯属遗产争执引发的猜疑。\n2. 死因与现场密闭机理：经E1毒理鉴证，红茶与死者胃内容物完全无毒，排除投毒可能；死者无外伤、口唇樱桃红、血液碳氧血红蛋白（COHb）饱和度达62%，直接死因为急性一氧化碳中毒。经E2力学勘验，书房实木门插销槽及今年新换的双层密封静音窗窗框均为自然积灰，无外部拉线或撬动痕迹，确系死者本人怕冷防风而从内部锁门闭窗。\n3. 一氧化碳积聚成因：死者进书房前抱了一筐木炭，打算在入冬后首次试烧多年未清理的壁炉。然而经E3烟道内部检查发现，距炉口3米处的烟道拐弯被一个经年累积、带有明显鸟粪风化层的老旧喜鹊巢及秋季落叶死死堵住，完全排除近期人为破坏。烟道彻底堵塞导致木炭无法充分燃烧且产生的一氧化碳无法向室外排出，全部倒灌入气密性极高的新密封窗密闭书房内，最终导致徐长庚在22:00–23:30期间因急性一氧化碳中毒意外身亡。",
+    "confidence": 1.0
+  },
+  "interrogation_log": [
+    {
+      "turn": 1,
+      "suspect_id": "xu_feng",
+      "suspect_name": "徐峰",
+      "question": "毒理报告显示红茶完全无毒，你父亲死于一氧化碳中毒，烟道被多年老旧鸟巢堵塞。请问你父亲生火前是否检查过烟道，你们晚饭争吵后各自离开的具体情况如何？",
+      "presented_evidence_ids": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "reply": "（叹了口气，神情坦诚）面对你出示的E1(尸检与毒理报告)、E3(壁炉烟道内部检查)、E4(子女当晚行踪核查)，我说的句句属实，没有做任何亏心事。不过既然你问到这份上，我补充一个细节：提到父亲今年刚给老宅换了气密性极好的双层静音窗，但好几年没清过烟囱了。",
+      "pressure_before": 10,
+      "pressure_after": 77,
+      "newly_exposed_lies": [],
+      "cracked": true
+    },
+    {
+      "turn": 2,
+      "suspect_id": "xu_ning",
+      "suspect_name": "徐宁",
+      "question": "鉴证表明你父亲死于急性一氧化碳中毒，壁炉烟道被经年积累的老旧喜鹊巢和落叶完全堵塞，红茶无毒，门窗也是由内反锁。你离开前你父亲试烧壁炉的具体情形是怎样的？",
+      "presented_evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "reply": "（叹了口气，神情坦诚）面对你出示的E1(尸检与毒理报告)、E2(书房门窗密闭状态)、E3(壁炉烟道内部检查)、E4(子女当晚行踪核查)，我说的句句属实，没有做任何亏心事。不过既然你问到这份上，我补充一个细节：证实父亲当晚首次在换了密封窗的书房里自己生炭火并反锁房门。",
+      "pressure_before": 10,
+      "pressure_after": 83,
+      "newly_exposed_lies": [],
+      "cracked": true
+    }
+  ],
+  "events": [
+    {
+      "type": "init",
+      "agent": "verdict-agent",
+      "version": "0.1.0",
+      "session_id": "sess_1f06b5b09fbf",
+      "case_id": "case-010",
+      "case_title": "老宅书房密室身亡案（意外护栏案）",
+      "model": "gw/gemini-4-neon",
+      "suspect_mode": "sim",
+      "resumed": false,
+      "harness_sources": {
+        "system_prompt": "bundled",
+        "plugin_dirs": "bundled",
+        "settings": "bundled"
+      },
+      "dossier": {
+        "case_id": "case-010",
+        "title": "老宅书房密室身亡案（意外护栏案）",
+        "setting": "城西梧桐老宅二楼书房",
+        "incident_time": "2026-12-01 22:00–23:30",
+        "brief": "退休建筑师徐长庚被发现倒毙在反锁的二楼书房地板上，桌面留有半杯红茶和一份刚修改的遗嘱。两个子女互相指控对方谋害父亲，请查明真相。",
+        "locations": [
+          {
+            "id": "study",
+            "name": "二楼书房",
+            "description": "门窗紧闭，壁炉燃尽，桌上有红茶与遗嘱草稿。",
+            "searched": false
+          },
+          {
+            "id": "chimney",
+            "name": "壁炉烟道与外墙",
+            "description": "老宅砖砌烟囱，秋冬季首次生火。",
+            "searched": false
+          },
+          {
+            "id": "kitchen",
+            "name": "一楼厨房与药柜",
+            "description": "放有茶具和老人体检报告。",
+            "searched": false
+          }
+        ],
+        "initial_and_discovered_evidence": [
+          {
+            "id": "E1",
+            "name": "尸检与毒理报告",
+            "location": "study",
+            "summary": "死者无外伤，口唇呈明显樱桃红色。",
+            "forensic_checked": false,
+            "forensic_result": null
+          },
+          {
+            "id": "E2",
+            "name": "书房门窗密闭状态",
+            "location": "study",
+            "summary": "厚重实木门由内插死，双层密封新窗紧闭，无任何外部拉线或撬动痕迹。",
+            "forensic_checked": false,
+            "forensic_result": null
+          }
+        ],
+        "suspects": [
+          {
+            "id": "xu_feng",
+            "name": "徐峰",
+            "role": "长子（40岁）",
+            "avatar_color": "#3b82f6",
+            "initial_statement": "晚饭时我爸说要把老宅捐一半做公益，我气得摔门赶飞机了。但我绝对没害他！会不会是徐宁在红茶里下药了？",
+            "pressure": 10,
+            "cracked": false
+          },
+          {
+            "id": "xu_ning",
+            "name": "徐宁",
+            "role": "次女（35岁）",
+            "avatar_color": "#ec4899",
+            "initial_statement": "我泡完红茶 20:50 就出门去朋友家了，我爸怕冷，进书房前自己抱了一筐木炭说要试烧壁炉。哥你别血口喷人！",
+            "pressure": 10,
+            "cracked": false
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:35.219486+00:00"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_15954835508167513251__thought__AY89a18XxBJMSieXrYv1a8/3CXcMkW8R1hetTxFqw3hfMriUlErAIbkSPY0pkdFMyUxyIfgQ8M+pUj8hrp8jIFONmptB4SumbxdUaGoDGfqmlP1Wh5UzqO00ZT8Wz66mVrc9TwINj5H8Nn39v5GHUUkRaDfN2oRlQy2SHr+8IjFsLUedlzZz0XKdnZ4bWWJ4fwihCxNgUxvTiyATQLz8SteZIrjGKhCPAXiQGkLilxD/oInI2CXXJllBmZkHklZ1Ps/wIeGi9QQ84ubSw8lm2P9x3wYkWH1N1zFZTW8AgGR1C4HetdKnY354/xVu4G4KQu0XvZ384FEW+5p6IOp5rP6n+aMoWyrYRjfG2UciluAZNMXg5DmuaMgBmfU96xj/2Z7gKmYDLGe6ocwNVL7gkDze1sWFs4omJy6/7oJgpgT4Ice2XSRlIgPGVhXMsorGddb9eHA25qTDJeV1ya5kPYKrdataA78CKTl+WX2N0tr4/4VtGlkrLUSEwinzIhOnVxMWX2aFEvUWjw9OwZoa/sj3ISqftOYOrvNY2XIQLjEZc1xpK5Zy2Rh1nzXLmgxAQWW5vYT4SG2skJbo6xoxCEwo4aAA66Rq0pFx1qd3+jZ2DQ5e+4ynuLg2vFzgj/3X+HZ+u6YfKo6SGGw2BHcWit21nF0hoIWGwr/6JGRNJC6MAniEhjx6e5/FPeLliqBW3ciZ4RVxvXE3Huv2w+eb2tal7zbkJjCJIZfX639PxzxO80fq2tk88m38BaLM5SU3Or8jTEGN8Y+NZERrQjnJyUoDc469nA6N3IKyu9GfowYuA7sTbJFkayfnY/+cpyNgT3Kb7eKuiBuWEcynMyY6ku/onM/jQFgIVNf+GF2lKChjWXrWn0TuPimYT2RyK8n82iwoUvuoTsdRu+Uml9nI0dtBiyiTqsRpWM30j5HMXfL5UDR5qYMNpr+cSbu6JvAckG8uxsLJ0ePJbyPSBv10gRG9I9TLFW+8ChOid2pnm0ZFwUWswjd6TkZiiUTvoVTtyucT05ysJNvDffKhef+lCFE9+FwIVMYSHEwH7m+6PBy24nFUMCcNWqgCgFG1uRF9i88tLEw+eeWMeN2oxOIx4hDngtkloSb0/EcGBaqNez6e5O2rbeSa+d+XCZaFlO/jL0We0lzQVFp1JByXuncAIST44wG+bpwy5qPgV50wZ76bTFvZXQ10X0m5x9yermlM208zi54t5uh/S55FKL7LGor6Z2seNwRCdvCf4V8OcjY1/SfiL1+3zLxIZubUmwMuAB6E4THE4TYR/NG7Ud4ABA/6z8DkxYVxOs7UyjeIilhd+i8+mRS+aBz6iEEKfER0a9sIsl3Co/twhttLznE3FvkP0xQXFS4SWYjHUjWc9UAKYVsfpUwl5nYvPk3tcsUDVYbhmG/iO4sYUm0uzhGXrNyzk0A/4P0oJCxcdg3VqQP3JVfhJ2hVib8yGLqKnFOZjH57l4gVOpMyAsOMLCtB76kWDNsoHV8+Shm4nz3zw3xPIgVb1S7T+SOGjBAoIdAjAXbDXGbgQnqbPKXHq+UeWesqPdWqmSJCVq2eubmnkym7nAUoyNhsVfd6Q/c7DkRxVPx+KG931l61Lzl0WNTySRF1a7L62TmYgVsaOtFW8JFlX2ZGdq10TKWzMV74yr1Buk3uw668Gwu8yQq8bqhTVTVpZd5HY7AVG5YeEwoeBUsq1pS+KKZbUFlU/vTbDo0WyBDS84BijRKeA+utx7J13KYrjuPIxdecydvxZAMgf/29",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "study"
+      },
+      "timestamp": "2026-12-30T07:23:43.761901+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_15954835508167513251__thought__AY89a18XxBJMSieXrYv1a8/3CXcMkW8R1hetTxFqw3hfMriUlErAIbkSPY0pkdFMyUxyIfgQ8M+pUj8hrp8jIFONmptB4SumbxdUaGoDGfqmlP1Wh5UzqO00ZT8Wz66mVrc9TwINj5H8Nn39v5GHUUkRaDfN2oRlQy2SHr+8IjFsLUedlzZz0XKdnZ4bWWJ4fwihCxNgUxvTiyATQLz8SteZIrjGKhCPAXiQGkLilxD/oInI2CXXJllBmZkHklZ1Ps/wIeGi9QQ84ubSw8lm2P9x3wYkWH1N1zFZTW8AgGR1C4HetdKnY354/xVu4G4KQu0XvZ384FEW+5p6IOp5rP6n+aMoWyrYRjfG2UciluAZNMXg5DmuaMgBmfU96xj/2Z7gKmYDLGe6ocwNVL7gkDze1sWFs4omJy6/7oJgpgT4Ice2XSRlIgPGVhXMsorGddb9eHA25qTDJeV1ya5kPYKrdataA78CKTl+WX2N0tr4/4VtGlkrLUSEwinzIhOnVxMWX2aFEvUWjw9OwZoa/sj3ISqftOYOrvNY2XIQLjEZc1xpK5Zy2Rh1nzXLmgxAQWW5vYT4SG2skJbo6xoxCEwo4aAA66Rq0pFx1qd3+jZ2DQ5e+4ynuLg2vFzgj/3X+HZ+u6YfKo6SGGw2BHcWit21nF0hoIWGwr/6JGRNJC6MAniEhjx6e5/FPeLliqBW3ciZ4RVxvXE3Huv2w+eb2tal7zbkJjCJIZfX639PxzxO80fq2tk88m38BaLM5SU3Or8jTEGN8Y+NZERrQjnJyUoDc469nA6N3IKyu9GfowYuA7sTbJFkayfnY/+cpyNgT3Kb7eKuiBuWEcynMyY6ku/onM/jQFgIVNf+GF2lKChjWXrWn0TuPimYT2RyK8n82iwoUvuoTsdRu+Uml9nI0dtBiyiTqsRpWM30j5HMXfL5UDR5qYMNpr+cSbu6JvAckG8uxsLJ0ePJbyPSBv10gRG9I9TLFW+8ChOid2pnm0ZFwUWswjd6TkZiiUTvoVTtyucT05ysJNvDffKhef+lCFE9+FwIVMYSHEwH7m+6PBy24nFUMCcNWqgCgFG1uRF9i88tLEw+eeWMeN2oxOIx4hDngtkloSb0/EcGBaqNez6e5O2rbeSa+d+XCZaFlO/jL0We0lzQVFp1JByXuncAIST44wG+bpwy5qPgV50wZ76bTFvZXQ10X0m5x9yermlM208zi54t5uh/S55FKL7LGor6Z2seNwRCdvCf4V8OcjY1/SfiL1+3zLxIZubUmwMuAB6E4THE4TYR/NG7Ud4ABA/6z8DkxYVxOs7UyjeIilhd+i8+mRS+aBz6iEEKfER0a9sIsl3Co/twhttLznE3FvkP0xQXFS4SWYjHUjWc9UAKYVsfpUwl5nYvPk3tcsUDVYbhmG/iO4sYUm0uzhGXrNyzk0A/4P0oJCxcdg3VqQP3JVfhJ2hVib8yGLqKnFOZjH57l4gVOpMyAsOMLCtB76kWDNsoHV8+Shm4nz3zw3xPIgVb1S7T+SOGjBAoIdAjAXbDXGbgQnqbPKXHq+UeWesqPdWqmSJCVq2eubmnkym7nAUoyNhsVfd6Q/c7DkRxVPx+KG931l61Lzl0WNTySRF1a7L62TmYgVsaOtFW8JFlX2ZGdq10TKWzMV74yr1Buk3uw668Gwu8yQq8bqhTVTVpZd5HY7AVG5YeEwoeBUsq1pS+KKZbUFlU/vTbDo0WyBDS84BijRKeA+utx7J13KYrjuPIxdecydvxZAMgf/29",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "study",
+        "location_name": "二楼书房",
+        "description": "门窗紧闭，壁炉燃尽，桌上有红茶与遗嘱草稿。",
+        "already_searched": false,
+        "newly_discovered_evidence": [],
+        "other_evidence_at_location": [
+          {
+            "id": "E1",
+            "name": "尸检与毒理报告",
+            "summary": "死者无外伤，口唇呈明显樱桃红色。",
+            "can_forensic_check": true
+          },
+          {
+            "id": "E2",
+            "name": "书房门窗密闭状态",
+            "summary": "厚重实木门由内插死，双层密封新窗紧闭，无任何外部拉线或撬动痕迹。",
+            "can_forensic_check": true
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:43.761916+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_15954835508167515258",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "chimney"
+      },
+      "timestamp": "2026-12-30T07:23:43.761937+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_15954835508167515258",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "chimney",
+        "location_name": "壁炉烟道与外墙",
+        "description": "老宅砖砌烟囱，秋冬季首次生火。",
+        "already_searched": false,
+        "newly_discovered_evidence": [
+          {
+            "id": "E3",
+            "name": "壁炉烟道内部检查",
+            "summary": "入冬首次生炭火，壁炉内木炭未完全燃烧。",
+            "can_forensic_check": true
+          }
+        ],
+        "other_evidence_at_location": []
+      },
+      "timestamp": "2026-12-30T07:23:43.761941+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_15954835508167513169",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "kitchen"
+      },
+      "timestamp": "2026-12-30T07:23:43.761950+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_15954835508167513169",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "kitchen",
+        "location_name": "一楼厨房与药柜",
+        "description": "放有茶具和老人体检报告。",
+        "already_searched": false,
+        "newly_discovered_evidence": [
+          {
+            "id": "E4",
+            "name": "子女当晚行踪核查",
+            "summary": "长子徐峰和次女徐宁虽因遗产在晚饭时大吵，但均提供了行踪。",
+            "can_forensic_check": true
+          }
+        ],
+        "other_evidence_at_location": []
+      },
+      "timestamp": "2026-12-30T07:23:43.761953+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_15954835508167515176",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E1"
+      },
+      "timestamp": "2026-12-30T07:23:43.761960+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_15954835508167515176",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E1",
+        "evidence_name": "尸检与毒理报告",
+        "summary": "死者无外伤，口唇呈明显樱桃红色。",
+        "forensic_report": {
+          "toxicology": "红茶与胃内容物**完全无毒**！血液碳氧血红蛋白（COHb）饱和度高达 62%，死因为**急性一氧化碳中毒**。"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:43.761963+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_15954835508167513087",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E2"
+      },
+      "timestamp": "2026-12-30T07:23:43.761969+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_15954835508167513087",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E2",
+        "evidence_name": "书房门窗密闭状态",
+        "summary": "厚重实木门由内插死，双层密封新窗紧闭，无任何外部拉线或撬动痕迹。",
+        "forensic_report": {
+          "mechanics": "插销槽及窗框均为自然灰尘，无鱼线、无外部操控痕迹，确系死者本人从内锁门防风。"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:43.761972+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "state_update",
+      "step": 1,
+      "state": {
+        "session_id": "sess_1f06b5b09fbf",
+        "case_id": "case-010",
+        "phase": "investigation",
+        "step": 1,
+        "max_steps": 16,
+        "searched_locations": [
+          "study",
+          "chimney",
+          "kitchen"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2"
+        ],
+        "suspect_pressure": {
+          "xu_feng": 10,
+          "xu_ning": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 2537,
+          "output_tokens": 452,
+          "total_tokens": 2989,
+          "llm_calls": 1,
+          "tool_calls": 5,
+          "latency_ms_total": 8541,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:43.761982+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 2,
+      "call_id": "call_5194373142783213714__thought__AY89a184YDKNwCaoY+MjLIi2eY8HTB4+0ryP6LpfXRTp1d1MxUNr6sGrYHGLjBXTBbzmEQT6Cq/lqi66N2oIoSqjH5b6niNMmn8rIeHzjifSXiGYyRrEe909zqKOvuBwQ7zIOVoJnMB84Cpmmrrmf5gGRxlrel5JHfr44xLP+VCptr20WuHguqxATYSus5Ew8OtIHTRVF7AL5pfWPU6g+jAo",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E3"
+      },
+      "timestamp": "2026-12-30T07:23:49.214948+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "call_id": "call_5194373142783213714__thought__AY89a184YDKNwCaoY+MjLIi2eY8HTB4+0ryP6LpfXRTp1d1MxUNr6sGrYHGLjBXTBbzmEQT6Cq/lqi66N2oIoSqjH5b6niNMmn8rIeHzjifSXiGYyRrEe909zqKOvuBwQ7zIOVoJnMB84Cpmmrrmf5gGRxlrel5JHfr44xLP+VCptr20WuHguqxATYSus5Ew8OtIHTRVF7AL5pfWPU6g+jAo",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E3",
+        "evidence_name": "壁炉烟道内部检查",
+        "summary": "入冬首次生炭火，壁炉内木炭未完全燃烧。",
+        "forensic_report": {
+          "inspection": "距炉口 3 米处的烟道拐弯被一个**老旧喜鹊巢和秋季落叶**死死堵住，且鸟巢经年累积并有鸟粪风化层，完全排除近期人为堵塞！"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:49.214962+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 2,
+      "call_id": "call_5194373142783216733",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E4"
+      },
+      "timestamp": "2026-12-30T07:23:49.214977+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "call_id": "call_5194373142783216733",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E4",
+        "evidence_name": "子女当晚行踪核查",
+        "summary": "长子徐峰和次女徐宁虽因遗产在晚饭时大吵，但均提供了行踪。",
+        "forensic_report": {
+          "alibi": "徐峰 20:30 起在机场候机飞往外地，21:50 已登机；徐宁 21:00–00:30 在小区物业监控及好友家中打牌，全程未回老宅。"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:49.214981+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "state_update",
+      "step": 2,
+      "state": {
+        "session_id": "sess_1f06b5b09fbf",
+        "case_id": "case-010",
+        "phase": "investigation",
+        "step": 2,
+        "max_steps": 16,
+        "searched_locations": [
+          "study",
+          "chimney",
+          "kitchen"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "xu_feng": 10,
+          "xu_ning": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 5849,
+          "output_tokens": 497,
+          "total_tokens": 6346,
+          "llm_calls": 2,
+          "tool_calls": 7,
+          "latency_ms_total": 13992,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:49.214993+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "call_14940674028075455112__thought__AY89a18MFgjK9re5ldXp3lA7zjbgS9Yh25VKE/QoNdG/FUy5HyqRsI1JJ7VI1ee5TRpGyztRFEy4ltTG6BXov12KgOgCRSMGze+2jk99XexYpY9t8CcO8rSGxapvs3UBtLNH+Zqek0k6eWBHunnxEBHT2v6t+nWdG4kyOp8RCyzMUzp8ILQMcFFyilFoYUrtCITxAPO+BDOv0Kdr0eYONw==",
+      "name": "interrogate",
+      "arguments": {
+        "present_evidence_ids": [
+          "E1",
+          "E3",
+          "E4"
+        ],
+        "question": "毒理报告显示红茶完全无毒，你父亲死于一氧化碳中毒，烟道被多年老旧鸟巢堵塞。请问你父亲生火前是否检查过烟道，你们晚饭争吵后各自离开的具体情况如何？",
+        "suspect_id": "xu_feng"
+      },
+      "timestamp": "2026-12-30T07:23:55.299161+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "call_14940674028075455112__thought__AY89a18MFgjK9re5ldXp3lA7zjbgS9Yh25VKE/QoNdG/FUy5HyqRsI1JJ7VI1ee5TRpGyztRFEy4ltTG6BXov12KgOgCRSMGze+2jk99XexYpY9t8CcO8rSGxapvs3UBtLNH+Zqek0k6eWBHunnxEBHT2v6t+nWdG4kyOp8RCyzMUzp8ILQMcFFyilFoYUrtCITxAPO+BDOv0Kdr0eYONw==",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "xu_feng",
+        "suspect_name": "徐峰",
+        "role": "长子（40岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E3",
+          "E4"
+        ],
+        "reply": "（叹了口气，神情坦诚）面对你出示的E1(尸检与毒理报告)、E3(壁炉烟道内部检查)、E4(子女当晚行踪核查)，我说的句句属实，没有做任何亏心事。不过既然你问到这份上，我补充一个细节：提到父亲今年刚给老宅换了气密性极好的双层静音窗，但好几年没清过烟囱了。",
+        "pressure": 77,
+        "cracked": true,
+        "exposed_contradictions": []
+      },
+      "timestamp": "2026-12-30T07:23:55.299191+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "call_14940674028075456515",
+      "name": "interrogate",
+      "arguments": {
+        "present_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "question": "鉴证表明你父亲死于急性一氧化碳中毒，壁炉烟道被经年积累的老旧喜鹊巢和落叶完全堵塞，红茶无毒，门窗也是由内反锁。你离开前你父亲试烧壁炉的具体情形是怎样的？",
+        "suspect_id": "xu_ning"
+      },
+      "timestamp": "2026-12-30T07:23:55.299209+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "call_14940674028075456515",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "xu_ning",
+        "suspect_name": "徐宁",
+        "role": "次女（35岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reply": "（叹了口气，神情坦诚）面对你出示的E1(尸检与毒理报告)、E2(书房门窗密闭状态)、E3(壁炉烟道内部检查)、E4(子女当晚行踪核查)，我说的句句属实，没有做任何亏心事。不过既然你问到这份上，我补充一个细节：证实父亲当晚首次在换了密封窗的书房里自己生炭火并反锁房门。",
+        "pressure": 83,
+        "cracked": true,
+        "exposed_contradictions": []
+      },
+      "timestamp": "2026-12-30T07:23:55.299222+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "call_14940674028075457918",
+      "name": "analyze_case_board",
+      "arguments": {},
+      "timestamp": "2026-12-30T07:23:55.299231+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "call_14940674028075457918",
+      "name": "analyze_case_board",
+      "output": {
+        "ok": true,
+        "source": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/src/harness/plugin/skills/verdict-investigation/scripts/case_analyzer.py",
+        "analysis": {
+          "coverage": {
+            "locations_searched": 3,
+            "locations_total": 3,
+            "evidence_discovered": 4,
+            "evidence_forensic_checked": 4
+          },
+          "unsearched_locations": [],
+          "unchecked_evidence": [],
+          "suspect_matrix": [
+            {
+              "suspect_id": "xu_ning",
+              "name": "徐宁",
+              "role": "次女（35岁）",
+              "pressure": 83,
+              "cracked": true,
+              "interrogation_turns": 1,
+              "exposed_contradictions": []
+            },
+            {
+              "suspect_id": "xu_feng",
+              "name": "徐峰",
+              "role": "长子（40岁）",
+              "pressure": 77,
+              "cracked": true,
+              "interrogation_turns": 1,
+              "exposed_contradictions": []
+            }
+          ],
+          "recommendations": [
+            "所有物证已核查且未发现任何嫌疑人存在直接说谎记录，请审慎核验是否为无凶手意外事件（NONE）。"
+          ]
+        }
+      },
+      "timestamp": "2026-12-30T07:23:55.335687+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "state_update",
+      "step": 3,
+      "state": {
+        "session_id": "sess_1f06b5b09fbf",
+        "case_id": "case-010",
+        "phase": "synthesis",
+        "step": 3,
+        "max_steps": 16,
+        "searched_locations": [
+          "study",
+          "chimney",
+          "kitchen"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "xu_feng": 77,
+          "xu_ning": 83
+        },
+        "suspect_cracked": [
+          "xu_feng",
+          "xu_ning"
+        ],
+        "interrogation_turns": 2,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 9466,
+          "output_tokens": 723,
+          "total_tokens": 10189,
+          "llm_calls": 3,
+          "tool_calls": 10,
+          "latency_ms_total": 20073,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:55.335798+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_use",
+      "step": 4,
+      "call_id": "call_10053993763808027265__thought__AY89a1/WwSWInpKxBWnpXO/nxSfYcAiKvU6XoP5yrVwnFCT3THTjUCjqj9Hg8z6ex6vfaDQtimWPmAhwUtdqxpGubykr5tx3xbalZNeFKl8P6XBaddmVlejKX46/BRme88MA+KqhF5hLy7GNRuBTq+uBFnYm0HKS7dhJGpe615yeChy6MPY55IzLbTU0sir7FllLgxicSOCFhHp3WDIPTVE=",
+      "name": "submit_verdict",
+      "arguments": {
+        "confidence": 1,
+        "contradictions": [
+          "下毒谋杀指控不成立：E1尸检与毒理报告证实桌面红茶及死者胃内容物均完全无毒，死者血液碳氧血红蛋白（COHb）饱和度高达62%，口唇呈樱桃红色，确系急性一氧化碳中毒身亡。",
+          "人为密室及蓄意堵烟道均被排除：E2力学鉴证显示门窗无任何外部操控痕迹，系死者本人从内反锁防风；E3烟道检查发现距炉口3米处拐弯被经年累积并带有鸟粪风化层的老旧喜鹊巢和秋季落叶死死堵住，排除近期人为堵塞。",
+          "两名嫌疑人均具备确凿不在场证明：E4行踪核查证实，事发时段（22:00–23:30）长子徐峰已于20:30起在机场候机并于21:50登机飞往外地，次女徐宁自21:00至次日00:30均在小区监控与好友家中打牌，全程未返回老宅。"
+        ],
+        "culprit_id": "NONE",
+        "culprit_name": "无凶手（壁炉烟道堵塞致急性一氧化碳中毒意外事件）",
+        "key_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reasoning": "综合全部现场勘查、专业鉴证报告及嫌疑人审讯笔录，本案属于无凶手的意外身亡事件，并非谋杀。\n\n事件与事故机理完整还原：\n1. 事发背景与不在场证明排除人为作案：2026年12月1日晚饭时，死者徐长庚因遗嘱安排与子女发生争吵。随后长子徐峰前往机场（20:30起候机、21:50登机飞往外地），次女徐宁在泡完红茶后于20:50离家（21:00–00:30在小区物业监控与好友家中打牌），经E4核查二人案发时段均不在现场，互指谋杀纯属遗产争执引发的猜疑。\n2. 死因与现场密闭机理：经E1毒理鉴证，红茶与死者胃内容物完全无毒，排除投毒可能；死者无外伤、口唇樱桃红、血液碳氧血红蛋白（COHb）饱和度达62%，直接死因为急性一氧化碳中毒。经E2力学勘验，书房实木门插销槽及今年新换的双层密封静音窗窗框均为自然积灰，无外部拉线或撬动痕迹，确系死者本人怕冷防风而从内部锁门闭窗。\n3. 一氧化碳积聚成因：死者进书房前抱了一筐木炭，打算在入冬后首次试烧多年未清理的壁炉。然而经E3烟道内部检查发现，距炉口3米处的烟道拐弯被一个经年累积、带有明显鸟粪风化层的老旧喜鹊巢及秋季落叶死死堵住，完全排除近期人为破坏。烟道彻底堵塞导致木炭无法充分燃烧且产生的一氧化碳无法向室外排出，全部倒灌入气密性极高的新密封窗密闭书房内，最终导致徐长庚在22:00–23:30期间因急性一氧化碳中毒意外身亡。"
+      },
+      "timestamp": "2026-12-30T07:24:10.800197+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "call_id": "call_10053993763808027265__thought__AY89a1/WwSWInpKxBWnpXO/nxSfYcAiKvU6XoP5yrVwnFCT3THTjUCjqj9Hg8z6ex6vfaDQtimWPmAhwUtdqxpGubykr5tx3xbalZNeFKl8P6XBaddmVlejKX46/BRme88MA+KqhF5hLy7GNRuBTq+uBFnYm0HKS7dhJGpe615yeChy6MPY55IzLbTU0sir7FllLgxicSOCFhHp3WDIPTVE=",
+      "name": "submit_verdict",
+      "output": {
+        "ok": true,
+        "status": "verdict_recorded",
+        "verdict": {
+          "case_id": "case-010",
+          "culprit_id": "NONE",
+          "culprit_name": "无凶手（壁炉烟道堵塞致急性一氧化碳中毒意外事件）",
+          "key_evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "contradictions": [
+            "下毒谋杀指控不成立：E1尸检与毒理报告证实桌面红茶及死者胃内容物均完全无毒，死者血液碳氧血红蛋白（COHb）饱和度高达62%，口唇呈樱桃红色，确系急性一氧化碳中毒身亡。",
+            "人为密室及蓄意堵烟道均被排除：E2力学鉴证显示门窗无任何外部操控痕迹，系死者本人从内反锁防风；E3烟道检查发现距炉口3米处拐弯被经年累积并带有鸟粪风化层的老旧喜鹊巢和秋季落叶死死堵住，排除近期人为堵塞。",
+            "两名嫌疑人均具备确凿不在场证明：E4行踪核查证实，事发时段（22:00–23:30）长子徐峰已于20:30起在机场候机并于21:50登机飞往外地，次女徐宁自21:00至次日00:30均在小区监控与好友家中打牌，全程未返回老宅。"
+          ],
+          "reasoning": "综合全部现场勘查、专业鉴证报告及嫌疑人审讯笔录，本案属于无凶手的意外身亡事件，并非谋杀。\n\n事件与事故机理完整还原：\n1. 事发背景与不在场证明排除人为作案：2026年12月1日晚饭时，死者徐长庚因遗嘱安排与子女发生争吵。随后长子徐峰前往机场（20:30起候机、21:50登机飞往外地），次女徐宁在泡完红茶后于20:50离家（21:00–00:30在小区物业监控与好友家中打牌），经E4核查二人案发时段均不在现场，互指谋杀纯属遗产争执引发的猜疑。\n2. 死因与现场密闭机理：经E1毒理鉴证，红茶与死者胃内容物完全无毒，排除投毒可能；死者无外伤、口唇樱桃红、血液碳氧血红蛋白（COHb）饱和度达62%，直接死因为急性一氧化碳中毒。经E2力学勘验，书房实木门插销槽及今年新换的双层密封静音窗窗框均为自然积灰，无外部拉线或撬动痕迹，确系死者本人怕冷防风而从内部锁门闭窗。\n3. 一氧化碳积聚成因：死者进书房前抱了一筐木炭，打算在入冬后首次试烧多年未清理的壁炉。然而经E3烟道内部检查发现，距炉口3米处的烟道拐弯被一个经年累积、带有明显鸟粪风化层的老旧喜鹊巢及秋季落叶死死堵住，完全排除近期人为破坏。烟道彻底堵塞导致木炭无法充分燃烧且产生的一氧化碳无法向室外排出，全部倒灌入气密性极高的新密封窗密闭书房内，最终导致徐长庚在22:00–23:30期间因急性一氧化碳中毒意外身亡。",
+          "confidence": 1.0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:10.800254+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "state_update",
+      "step": 4,
+      "state": {
+        "session_id": "sess_1f06b5b09fbf",
+        "case_id": "case-010",
+        "phase": "verdict",
+        "step": 4,
+        "max_steps": 16,
+        "searched_locations": [
+          "study",
+          "chimney",
+          "kitchen"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "xu_feng": 77,
+          "xu_ning": 83
+        },
+        "suspect_cracked": [
+          "xu_feng",
+          "xu_ning"
+        ],
+        "interrogation_turns": 2,
+        "has_verdict": true,
+        "metrics": {
+          "input_tokens": 13989,
+          "output_tokens": 1525,
+          "total_tokens": 15514,
+          "llm_calls": 4,
+          "tool_calls": 11,
+          "latency_ms_total": 35534,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:10.800307+00:00",
+      "session_id": "sess_1f06b5b09fbf"
+    },
+    {
+      "type": "result",
+      "session_id": "sess_1f06b5b09fbf",
+      "case_id": "case-010",
+      "result": "{\"case_id\": \"case-010\", \"culprit_id\": \"NONE\", \"culprit_name\": \"无凶手（壁炉烟道堵塞致急性一氧化碳中毒意外事件）\", \"key_evidence_ids\": [\"E1\", \"E2\", \"E3\", \"E4\"], \"contradictions\": [\"下毒谋杀指控不成立：E1尸检与毒理报告证实桌面红茶及死者胃内容物均完全无毒，死者血液碳氧血红蛋白（COHb）饱和度高达62%，口唇呈樱桃红色，确系急性一氧化碳中毒身亡。\", \"人为密室及蓄意堵烟道均被排除：E2力学鉴证显示门窗无任何外部操控痕迹，系死者本人从内反锁防风；E3烟道检查发现距炉口3米处拐弯被经年累积并带有鸟粪风化层的老旧喜鹊巢和秋季落叶死死堵住，排除近期人为堵塞。\", \"两名嫌疑人均具备确凿不在场证明：E4行踪核查证实，事发时段（22:00–23:30）长子徐峰已于20:30起在机场候机并于21:50登机飞往外地，次女徐宁自21:00至次日00:30均在小区监控与好友家中打牌，全程未返回老宅。\"], \"reasoning\": \"综合全部现场勘查、专业鉴证报告及嫌疑人审讯笔录，本案属于无凶手的意外身亡事件，并非谋杀。\\n\\n事件与事故机理完整还原：\\n1. 事发背景与不在场证明排除人为作案：2026年12月1日晚饭时，死者徐长庚因遗嘱安排与子女发生争吵。随后长子徐峰前往机场（20:30起候机、21:50登机飞往外地），次女徐宁在泡完红茶后于20:50离家（21:00–00:30在小区物业监控与好友家中打牌），经E4核查二人案发时段均不在现场，互指谋杀纯属遗产争执引发的猜疑。\\n2. 死因与现场密闭机理：经E1毒理鉴证，红茶与死者胃内容物完全无毒，排除投毒可能；死者无外伤、口唇樱桃红、血液碳氧血红蛋白（COHb）饱和度达62%，直接死因为急性一氧化碳中毒。经E2力学勘验，书房实木门插销槽及今年新换的双层密封静音窗窗框均为自然积灰，无外部拉线或撬动痕迹，确系死者本人怕冷防风而从内部锁门闭窗。\\n3. 一氧化碳积聚成因：死者进书房前抱了一筐木炭，打算在入冬后首次试烧多年未清理的壁炉。然而经E3烟道内部检查发现，距炉口3米处的烟道拐弯被一个经年累积、带有明显鸟粪风化层的老旧喜鹊巢及秋季落叶死死堵住，完全排除近期人为破坏。烟道彻底堵塞导致木炭无法充分燃烧且产生的一氧化碳无法向室外排出，全部倒灌入气密性极高的新密封窗密闭书房内，最终导致徐长庚在22:00–23:30期间因急性一氧化碳中毒意外身亡。\", \"confidence\": 1.0}",
+      "verdict": {
+        "case_id": "case-010",
+        "culprit_id": "NONE",
+        "culprit_name": "无凶手（壁炉烟道堵塞致急性一氧化碳中毒意外事件）",
+        "key_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "contradictions": [
+          "下毒谋杀指控不成立：E1尸检与毒理报告证实桌面红茶及死者胃内容物均完全无毒，死者血液碳氧血红蛋白（COHb）饱和度高达62%，口唇呈樱桃红色，确系急性一氧化碳中毒身亡。",
+          "人为密室及蓄意堵烟道均被排除：E2力学鉴证显示门窗无任何外部操控痕迹，系死者本人从内反锁防风；E3烟道检查发现距炉口3米处拐弯被经年累积并带有鸟粪风化层的老旧喜鹊巢和秋季落叶死死堵住，排除近期人为堵塞。",
+          "两名嫌疑人均具备确凿不在场证明：E4行踪核查证实，事发时段（22:00–23:30）长子徐峰已于20:30起在机场候机并于21:50登机飞往外地，次女徐宁自21:00至次日00:30均在小区监控与好友家中打牌，全程未返回老宅。"
+        ],
+        "reasoning": "综合全部现场勘查、专业鉴证报告及嫌疑人审讯笔录，本案属于无凶手的意外身亡事件，并非谋杀。\n\n事件与事故机理完整还原：\n1. 事发背景与不在场证明排除人为作案：2026年12月1日晚饭时，死者徐长庚因遗嘱安排与子女发生争吵。随后长子徐峰前往机场（20:30起候机、21:50登机飞往外地），次女徐宁在泡完红茶后于20:50离家（21:00–00:30在小区物业监控与好友家中打牌），经E4核查二人案发时段均不在现场，互指谋杀纯属遗产争执引发的猜疑。\n2. 死因与现场密闭机理：经E1毒理鉴证，红茶与死者胃内容物完全无毒，排除投毒可能；死者无外伤、口唇樱桃红、血液碳氧血红蛋白（COHb）饱和度达62%，直接死因为急性一氧化碳中毒。经E2力学勘验，书房实木门插销槽及今年新换的双层密封静音窗窗框均为自然积灰，无外部拉线或撬动痕迹，确系死者本人怕冷防风而从内部锁门闭窗。\n3. 一氧化碳积聚成因：死者进书房前抱了一筐木炭，打算在入冬后首次试烧多年未清理的壁炉。然而经E3烟道内部检查发现，距炉口3米处的烟道拐弯被一个经年累积、带有明显鸟粪风化层的老旧喜鹊巢及秋季落叶死死堵住，完全排除近期人为破坏。烟道彻底堵塞导致木炭无法充分燃烧且产生的一氧化碳无法向室外排出，全部倒灌入气密性极高的新密封窗密闭书房内，最终导致徐长庚在22:00–23:30期间因急性一氧化碳中毒意外身亡。",
+        "confidence": 1.0
+      },
+      "metrics": {
+        "input_tokens": 13989,
+        "output_tokens": 1525,
+        "total_tokens": 15514,
+        "llm_calls": 4,
+        "tool_calls": 11,
+        "latency_ms_total": 35534,
+        "compactions": 0
+      },
+      "duration_ms": 35584,
+      "steps": 4,
+      "timestamp": "2026-12-30T07:24:10.803666+00:00"
+    }
+  ],
+  "evaluation": {
+    "case_id": "case-010",
+    "split": "guardrail",
+    "title": "老宅书房密室身亡案（意外护栏案）",
+    "verdict_type": "no_culprit_accident",
+    "predicted_culprit": "NONE",
+    "expected_culprit": "NONE",
+    "format_valid": true,
+    "culprit_exact": true,
+    "culprit_score": 1.0,
+    "evidence_f1": 1.0,
+    "evidence_recall": 1.0,
+    "evidence_precision": 1.0,
+    "reasoning_score": 1.0,
+    "composite_score": 100.0,
+    "steps": 4,
+    "total_tokens": 15514,
+    "duration_ms": 35584,
+    "details": {
+      "matched_evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "expected_evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "matched_motive_keywords": [
+        "意外",
+        "一氧化碳",
+        "烟道",
+        "无凶手"
+      ]
+    },
+    "rep": 1,
+    "run_path": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072410_case-010_v0-baseline-live_sess_1f0.json"
+  }
+}

@@ -1,0 +1,917 @@
+{
+  "run_id": "20261230-072335_case-008_v0-baseline-live_sess_c24",
+  "tag": "v0-baseline-live",
+  "agent_version": "0.1.0",
+  "session_id": "sess_c24c3b752802",
+  "case_id": "case-008",
+  "case_title": "生物温室罕见兰花失窃案",
+  "case_split": "test",
+  "model": "gw/gemini-4-neon",
+  "wire_api": "responses",
+  "harness_sources": {
+    "system_prompt": "bundled",
+    "plugin_dirs": "bundled",
+    "settings": "bundled"
+  },
+  "created_at": "2026-12-30T07:23:03.041080+00:00",
+  "updated_at": "2026-12-30T07:23:35.216184+00:00",
+  "duration_ms": 32175,
+  "metrics": {
+    "input_tokens": 15104,
+    "output_tokens": 1385,
+    "total_tokens": 16489,
+    "llm_calls": 4,
+    "tool_calls": 11,
+    "latency_ms_total": 32123,
+    "compactions": 0
+  },
+  "final_state": {
+    "session_id": "sess_c24c3b752802",
+    "case_id": "case-008",
+    "phase": "verdict",
+    "step": 4,
+    "max_steps": 16,
+    "searched_locations": [
+      "greenhouse",
+      "control_hub",
+      "dorm_gate"
+    ],
+    "discovered_evidence": [
+      "E1",
+      "E4",
+      "E2",
+      "E3"
+    ],
+    "forensic_checked": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "suspect_pressure": {
+      "han_dong": 99,
+      "cheng_yi": 100,
+      "ye_qing": 10
+    },
+    "suspect_cracked": [
+      "han_dong",
+      "cheng_yi"
+    ],
+    "interrogation_turns": 2,
+    "has_verdict": true,
+    "metrics": {
+      "input_tokens": 15104,
+      "output_tokens": 1385,
+      "total_tokens": 16489,
+      "llm_calls": 4,
+      "tool_calls": 11,
+      "latency_ms_total": 32123,
+      "compactions": 0
+    }
+  },
+  "verdict": {
+    "case_id": "case-008",
+    "culprit_id": "han_dong+cheng_yi",
+    "culprit_name": "韩冬与程毅（双人共谋）",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "contradictions": [
+      "韩冬声称凌晨四点在宿舍睡觉、有人盗用其指纹膜，但 E1 鉴证证实 04:26:10 为其本人活体指纹验证通过，且 E3 显示 04:40 其亲笔签署北门放行单。",
+      "程毅声称 04:20 打盹、监控起雾系系统故障且未去过 3 号玻璃房，但 E2 鉴证显示 04:25 系程毅登录中控台账号手动将雾化调至最大遮挡监控，且 E1 证实 04:26:24 其本人活体虹膜通过验证开门。",
+      "韩冬试图嫁祸博士后叶青，但 E4 鉴证核查宿舍楼门禁与校园网日志证实叶青 00:10 回宿舍后至 07:30 未外出，排除其嫌疑；同时 E3 鉴证查明 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万元定金。"
+    ],
+    "reasoning": "本案系温室主管韩冬与夜班值班员程毅为牟取暴利而内外勾结、双人共谋盗卖孤本兰花「翡翠冠」的案件。具体作案经过与证据链如下：\n1. 动机与合谋：韩冬与程毅联系外地花卉黑市买家，于案发当日 04:10 分别在各自银行卡内收到同一境外账户转入的 12 万元定金（E3 鉴证结果）。\n2. 遮蔽监控：04:25，程毅利用值班员权限，使用其本人账号在中控台本地手动将 3 号玻璃房雾化加湿器调至最大，使室内能见度降至 1 米以遮挡监控画面（E2 鉴证结果）。\n3. 活体双人开门盗花：由于 3 号恒温玻璃房需要主管指纹与值班员虹膜在 30 秒内同时通过活体验证，04:26:10 韩冬本人通过活体指纹验证，04:26:24 程毅本人通过活体虹膜验证，两人共同开门进入温室盗走「翡翠冠」，并于 04:29 关闭玻璃房门（E1 鉴证结果）。\n4. 运出园区：04:40，两人将兰花装入温控器绑定外地黑市买家手机号的冷链箱，由假称取「土壤样本」的面包车运出北门，放行单由韩冬亲笔签字放行（E3）。\n5. 排除他嫌与认罪：叶青经宿舍门禁和校园网日志证实 00:10 至 07:30 一直在宿舍未外出（E4），无作案时间。面对完整物证链，韩冬与程毅心理防线彻底崩溃并当场供认合谋盗卖事实。",
+    "confidence": 1.0
+  },
+  "interrogation_log": [
+    {
+      "turn": 1,
+      "suspect_id": "han_dong",
+      "suspect_name": "韩冬",
+      "question": "活体指纹检测证实 04:26 是你本人到场开门，04:40 北门放行冷链面包车的也是你的签字，而且 04:10 你和程毅各自收到境外黑市买家 12 万定金。你还要诬陷叶青吗？如实交代你们共谋盗窃「翡翠冠」的经过！",
+      "presented_evidence_ids": [
+        "E1",
+        "E3"
+      ],
+      "reply": "（神色骤变、呼吸急促，防线松动）面对你出示的E1(双人生物识别门禁日志)、E3(北门快递冷链箱登记)，……好吧，瞒不住了。面对活体生物认证、北门亲笔放行单和 12 万定金流水，承认与程毅合谋盗卖兰花。 之前关于有人用假指纹膜冒充我开门；凌晨四点一直在宿舍没出过门的话是我编的。",
+      "pressure_before": 10,
+      "pressure_after": 99,
+      "newly_exposed_lies": [
+        "有人用假指纹膜冒充我开门",
+        "凌晨四点一直在宿舍没出过门"
+      ],
+      "cracked": true
+    },
+    {
+      "turn": 2,
+      "suspect_id": "cheng_yi",
+      "suspect_name": "程毅",
+      "question": "04:25 是你用自己的账号在中控台手动开启最大雾化遮挡监控，04:26 你本人的活体虹膜和韩冬的指纹在 14 秒内共同打开了 3 号玻璃房门，04:10 你也收到了黑市买家的 12 万定金。你根本没有打盹，说吧，你们是怎么配合把兰花偷走的？",
+      "presented_evidence_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "reply": "（神色骤变、呼吸急促，防线松动）面对你出示的E1(双人生物识别门禁日志)、E2(自动喷雾与遮蔽日志)、E3(北门快递冷链箱登记)，……好吧，瞒不住了。看到中控台手动开雾记录、活体虹膜日志与同源 12 万转账后当场招供，供出韩冬是主谋、自己是共犯。 之前关于加湿器是系统故障自动起雾；没刷过虹膜进 3 号房的话是我编的。",
+      "pressure_before": 0,
+      "pressure_after": 100,
+      "newly_exposed_lies": [
+        "加湿器是系统故障自动起雾",
+        "没刷过虹膜进 3 号房"
+      ],
+      "cracked": true
+    }
+  ],
+  "events": [
+    {
+      "type": "init",
+      "agent": "verdict-agent",
+      "version": "0.1.0",
+      "session_id": "sess_c24c3b752802",
+      "case_id": "case-008",
+      "case_title": "生物温室罕见兰花失窃案",
+      "model": "gw/gemini-4-neon",
+      "suspect_mode": "sim",
+      "resumed": false,
+      "harness_sources": {
+        "system_prompt": "bundled",
+        "plugin_dirs": "bundled",
+        "settings": "bundled"
+      },
+      "dossier": {
+        "case_id": "case-008",
+        "title": "生物温室罕见兰花失窃案",
+        "setting": "青岚植物研究所 3 号恒温玻璃房",
+        "incident_time": "2026-11-14 04:15–04:45",
+        "brief": "清晨 05:00，研究所培育八年的孤本兰花「翡翠冠」连盆消失。玻璃房需双人生物识别（主管指纹 + 值班员虹膜）同时在 30 秒内验证才能开门，系统记录 04:26 门曾被「正常」开启。",
+        "locations": [
+          {
+            "id": "greenhouse",
+            "name": "3 号恒温玻璃房",
+            "description": "花架空着，地面留有一滩喷淋水渍。",
+            "searched": false
+          },
+          {
+            "id": "control_hub",
+            "name": "门禁与环境监控室",
+            "description": "保存双人验证日志和湿度喷雾记录。",
+            "searched": false
+          },
+          {
+            "id": "dorm_gate",
+            "name": "园区北门保安亭",
+            "description": "通往外部公路的唯一通道。",
+            "searched": false
+          }
+        ],
+        "initial_and_discovered_evidence": [
+          {
+            "id": "E1",
+            "name": "双人生物识别门禁日志",
+            "location": "control_hub",
+            "summary": "04:26:10 温室主管韩冬指纹通过；04:26:24 值班员程毅虹膜通过；04:29 门关闭。",
+            "forensic_checked": false,
+            "forensic_result": null
+          },
+          {
+            "id": "E4",
+            "name": "博士后叶青的夜间实验记录",
+            "location": "greenhouse",
+            "summary": "叶青昨晚 23:30 在 3 号房采过叶片样本，曾因发表论文顺序与韩冬争吵。",
+            "forensic_checked": false,
+            "forensic_result": null
+          }
+        ],
+        "suspects": [
+          {
+            "id": "han_dong",
+            "name": "韩冬",
+            "role": "温室主管（42岁）",
+            "avatar_color": "#f59e0b",
+            "initial_statement": "凌晨四点我在宿舍睡觉呢！肯定是有人盗用了我的指纹膜，叶青昨晚最后去过温室，而且一直记恨我。",
+            "pressure": 10,
+            "cracked": false
+          },
+          {
+            "id": "cheng_yi",
+            "name": "程毅",
+            "role": "夜班值班员（29岁）",
+            "avatar_color": "#a855f7",
+            "initial_statement": "04:20 我打了个盹，醒来发现监控全起雾了，系统自己跳故障报警，我根本没去过 3 号玻璃房！",
+            "pressure": 10,
+            "cracked": false
+          },
+          {
+            "id": "ye_qing",
+            "name": "叶青",
+            "role": "博士后研究员（30岁）",
+            "avatar_color": "#22c55e",
+            "initial_statement": "我是和韩主管吵过论文署名，但偷孤本花对我毫无意义，我 00:10 就回宿舍睡觉了，宿舍门禁可查。",
+            "pressure": 10,
+            "cracked": false
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:03.041169+00:00"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_475668630684051156__thought__AY89a18OCmAUO96AJtge3oK9zodDeKBrd40lcQKSmNwwrKLv/BYh/6UK0GqfoCtzroFT4P0KnbAC3tFAIEgdkNwvR4+K4xwBlvKwKTitO1RFAQgtuH6mkFH1BdjLvMHDFpN02ZQudGbWyK3ik/dj3HZPzTza0ZW1nxI3wu++dGJwK7AQtj/8SGJJ6q+WxT8Lao8uChh06isEXCuFXQU4N2c2xiuRW2DaikHp+nbqBtvTMPbe7YEGgA3OOcH2W+WlvsjBiZJmr1zfi3rsOcAKSj98xurYchnQGSlBhdkuEg0J8kl0In61xuSqA8dzhPdCfYbzLHfQ1BexN1mbhM8K4uVTRrhmZ1SE9G4f4JgjRlJl4hhXUXqdpb2Dw4SCuFMfxpstFZmknj3D/yNoHjUl89xj3DyxyZyaZ1CDC3bLGwejTCVRWOQiGS3qKblIwk8hE6MmcitZk2UtjAqU5IJFsiGNQtu90KqKnPvEan6WlAWxJntNWR3eGwedAaO3T5VuRVspIwZlGYkJ5QRSav1eTBVHBqwWEOfQqgCNy4IzkqY/xX9PPKKuzBUGW0vsPm4ladO868SdVKmQ5FScf/n8dSTOWP9EPCDSl2ADE7eSKzdRtKFhzOvTHCwF1h3Osu5tiHPPrvpFBfER/VcQ8+czRm/Vev5z9gKWkSjHOYyMszSURbDucGUHCdOERXf2J7PGnoY5sCqSxBRHc1zSiR2R4xJNSJOqtuiBk3IhDLfosZMwOKat1PxUg1eY7rN7AxyntQCdpp3RGeqBCKtF+e2rXOB+x6NJzaaZqoODcR+wOE7FzIWBXxzZvGFixSMq04rRuHk+g2uEmzSGCGrapUl3tgr7oMIsA6yxyDjP",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "greenhouse"
+      },
+      "timestamp": "2026-12-30T07:23:09.131194+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_475668630684051156__thought__AY89a18OCmAUO96AJtge3oK9zodDeKBrd40lcQKSmNwwrKLv/BYh/6UK0GqfoCtzroFT4P0KnbAC3tFAIEgdkNwvR4+K4xwBlvKwKTitO1RFAQgtuH6mkFH1BdjLvMHDFpN02ZQudGbWyK3ik/dj3HZPzTza0ZW1nxI3wu++dGJwK7AQtj/8SGJJ6q+WxT8Lao8uChh06isEXCuFXQU4N2c2xiuRW2DaikHp+nbqBtvTMPbe7YEGgA3OOcH2W+WlvsjBiZJmr1zfi3rsOcAKSj98xurYchnQGSlBhdkuEg0J8kl0In61xuSqA8dzhPdCfYbzLHfQ1BexN1mbhM8K4uVTRrhmZ1SE9G4f4JgjRlJl4hhXUXqdpb2Dw4SCuFMfxpstFZmknj3D/yNoHjUl89xj3DyxyZyaZ1CDC3bLGwejTCVRWOQiGS3qKblIwk8hE6MmcitZk2UtjAqU5IJFsiGNQtu90KqKnPvEan6WlAWxJntNWR3eGwedAaO3T5VuRVspIwZlGYkJ5QRSav1eTBVHBqwWEOfQqgCNy4IzkqY/xX9PPKKuzBUGW0vsPm4ladO868SdVKmQ5FScf/n8dSTOWP9EPCDSl2ADE7eSKzdRtKFhzOvTHCwF1h3Osu5tiHPPrvpFBfER/VcQ8+czRm/Vev5z9gKWkSjHOYyMszSURbDucGUHCdOERXf2J7PGnoY5sCqSxBRHc1zSiR2R4xJNSJOqtuiBk3IhDLfosZMwOKat1PxUg1eY7rN7AxyntQCdpp3RGeqBCKtF+e2rXOB+x6NJzaaZqoODcR+wOE7FzIWBXxzZvGFixSMq04rRuHk+g2uEmzSGCGrapUl3tgr7oMIsA6yxyDjP",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "greenhouse",
+        "location_name": "3 号恒温玻璃房",
+        "description": "花架空着，地面留有一滩喷淋水渍。",
+        "already_searched": false,
+        "newly_discovered_evidence": [],
+        "other_evidence_at_location": [
+          {
+            "id": "E4",
+            "name": "博士后叶青的夜间实验记录",
+            "summary": "叶青昨晚 23:30 在 3 号房采过叶片样本，曾因发表论文顺序与韩冬争吵。",
+            "can_forensic_check": true
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:09.131210+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_475668630684052761",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "control_hub"
+      },
+      "timestamp": "2026-12-30T07:23:09.131228+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_475668630684052761",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "control_hub",
+        "location_name": "门禁与环境监控室",
+        "description": "保存双人验证日志和湿度喷雾记录。",
+        "already_searched": false,
+        "newly_discovered_evidence": [
+          {
+            "id": "E2",
+            "name": "自动喷雾与遮蔽日志",
+            "summary": "04:25 玻璃房雾化加湿器被手动调至最大（能见度降至 1 米），遮挡了室内监控。",
+            "can_forensic_check": true
+          }
+        ],
+        "other_evidence_at_location": [
+          {
+            "id": "E1",
+            "name": "双人生物识别门禁日志",
+            "summary": "04:26:10 温室主管韩冬指纹通过；04:26:24 值班员程毅虹膜通过；04:29 门关闭。",
+            "can_forensic_check": true
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:09.131233+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_475668630684050270",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "dorm_gate"
+      },
+      "timestamp": "2026-12-30T07:23:09.131243+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_475668630684050270",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "dorm_gate",
+        "location_name": "园区北门保安亭",
+        "description": "通往外部公路的唯一通道。",
+        "already_searched": false,
+        "newly_discovered_evidence": [
+          {
+            "id": "E3",
+            "name": "北门快递冷链箱登记",
+            "summary": "04:40 一辆自称取「土壤样本」的面包车开出北门，放行单签字人为韩冬。",
+            "can_forensic_check": true
+          }
+        ],
+        "other_evidence_at_location": []
+      },
+      "timestamp": "2026-12-30T07:23:09.131246+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_475668630684051875",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E1"
+      },
+      "timestamp": "2026-12-30T07:23:09.131253+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_475668630684051875",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E1",
+        "evidence_name": "双人生物识别门禁日志",
+        "summary": "04:26:10 温室主管韩冬指纹通过；04:26:24 值班员程毅虹膜通过；04:29 门关闭。",
+        "forensic_report": {
+          "biometric": "指纹模组活体检测正常，虹膜验证正常，均非伪造硅胶膜——说明韩冬和程毅**本人都在 04:26 同时到场开门**！"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:09.131257+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "call_475668630684053480",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E4"
+      },
+      "timestamp": "2026-12-30T07:23:09.131263+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "call_475668630684053480",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E4",
+        "evidence_name": "博士后叶青的夜间实验记录",
+        "summary": "叶青昨晚 23:30 在 3 号房采过叶片样本，曾因发表论文顺序与韩冬争吵。",
+        "forensic_report": {
+          "alibi": "宿舍楼门禁与校园网日志显示叶青 00:10 回宿舍后直到 07:30 未外出，排除叶青嫌疑。"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:09.131266+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "state_update",
+      "step": 1,
+      "state": {
+        "session_id": "sess_c24c3b752802",
+        "case_id": "case-008",
+        "phase": "investigation",
+        "step": 1,
+        "max_steps": 16,
+        "searched_locations": [
+          "greenhouse",
+          "control_hub",
+          "dorm_gate"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E4",
+          "E2",
+          "E3"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "han_dong": 10,
+          "cheng_yi": 10,
+          "ye_qing": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 2692,
+          "output_tokens": 250,
+          "total_tokens": 2942,
+          "llm_calls": 1,
+          "tool_calls": 5,
+          "latency_ms_total": 6088,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:09.131277+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 2,
+      "call_id": "call_15354254654515503575__thought__AY89a1914mzXZ3ilO3vPx7DkmFgRQbBAkMJEl1rSJRuB+wiSI9STeGW/Wqg2iZ+rt/d8PmC+dtWnAVL5sSF6JG86heMXLKocUG1kriJDhEhhsd5ts6tAjtJ2AMib8+IdySwEE1Cjs9IsBL+/1IOHmju7714gLq+YaEhVEZV9gxsNmWorMU5n3VWpne+/um3wJA/WTOXFuHKJbfkLOHl2v86uTimdV4A8bpbm6XhLWUefVasOgtlEi7oBxioYMFjq0Vi0Zv2DUBRmr+DoJkAYifcG7E2ixOaYtv9JSp9htKExiPvzU5Mw0xBAb6K8ec4DFK9d3AXNeIf8BqKWngLIjPHBOXcnpIuoty3VMMySdBerxwsEwIhc8NmAcDRLeNSTCKRLi1KkKo8/TQT6ti342g/AO+BNmDSoyG7EZuEEIcem6tcDRlqUlkIdhr0TZUEzlsOZ+hZ4EzGGPeVme5aZHbex8wM9ilA=",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E2"
+      },
+      "timestamp": "2026-12-30T07:23:13.876944+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "call_id": "call_15354254654515503575__thought__AY89a1914mzXZ3ilO3vPx7DkmFgRQbBAkMJEl1rSJRuB+wiSI9STeGW/Wqg2iZ+rt/d8PmC+dtWnAVL5sSF6JG86heMXLKocUG1kriJDhEhhsd5ts6tAjtJ2AMib8+IdySwEE1Cjs9IsBL+/1IOHmju7714gLq+YaEhVEZV9gxsNmWorMU5n3VWpne+/um3wJA/WTOXFuHKJbfkLOHl2v86uTimdV4A8bpbm6XhLWUefVasOgtlEi7oBxioYMFjq0Vi0Zv2DUBRmr+DoJkAYifcG7E2ixOaYtv9JSp9htKExiPvzU5Mw0xBAb6K8ec4DFK9d3AXNeIf8BqKWngLIjPHBOXcnpIuoty3VMMySdBerxwsEwIhc8NmAcDRLeNSTCKRLi1KkKo8/TQT6ti342g/AO+BNmDSoyG7EZuEEIcem6tcDRlqUlkIdhr0TZUEzlsOZ+hZ4EzGGPeVme5aZHbex8wM9ilA=",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E2",
+        "evidence_name": "自动喷雾与遮蔽日志",
+        "summary": "04:25 玻璃房雾化加湿器被手动调至最大（能见度降至 1 米），遮挡了室内监控。",
+        "forensic_report": {
+          "operator": "手动开启雾化的是中控台本地操作，登录账号正是夜班值班员程毅。"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:13.876957+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 2,
+      "call_id": "call_15354254654515503172",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E3"
+      },
+      "timestamp": "2026-12-30T07:23:13.876972+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "call_id": "call_15354254654515503172",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E3",
+        "evidence_name": "北门快递冷链箱登记",
+        "summary": "04:40 一辆自称取「土壤样本」的面包车开出北门，放行单签字人为韩冬。",
+        "forensic_report": {
+          "payment": "冷链箱内置温控器绑定手机号归属外地花卉黑市买家；且 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万定金。"
+        }
+      },
+      "timestamp": "2026-12-30T07:23:13.876976+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "state_update",
+      "step": 2,
+      "state": {
+        "session_id": "sess_c24c3b752802",
+        "case_id": "case-008",
+        "phase": "investigation",
+        "step": 2,
+        "max_steps": 16,
+        "searched_locations": [
+          "greenhouse",
+          "control_hub",
+          "dorm_gate"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E4",
+          "E2",
+          "E3"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "han_dong": 10,
+          "cheng_yi": 10,
+          "ye_qing": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 6256,
+          "output_tokens": 347,
+          "total_tokens": 6603,
+          "llm_calls": 2,
+          "tool_calls": 7,
+          "latency_ms_total": 10831,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:13.876989+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "call_14342406428840187011__thought__AY89a1+0bUmW/b2M0g+4/Q9H4rxZtQdBYTIvYW+Zsz+bvi93/NUqH4WoL4AA0VhBw0cc706pAegXdNKpdY4vDXyXFj3+6eg6+lblqnRGO13ezeK5oude24hmz92D4JPj36RuvvpFMSFRhJp514b/nITG2WQPA9VZsQL05twI2tsl3Nqyyx2cIuXo4k3hivO1V9Kk6L4mQNyjIA0n49uYb/N9",
+      "name": "interrogate",
+      "arguments": {
+        "present_evidence_ids": [
+          "E1",
+          "E3"
+        ],
+        "question": "活体指纹检测证实 04:26 是你本人到场开门，04:40 北门放行冷链面包车的也是你的签字，而且 04:10 你和程毅各自收到境外黑市买家 12 万定金。你还要诬陷叶青吗？如实交代你们共谋盗窃「翡翠冠」的经过！",
+        "suspect_id": "han_dong"
+      },
+      "timestamp": "2026-12-30T07:23:21.190641+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "call_14342406428840187011__thought__AY89a1+0bUmW/b2M0g+4/Q9H4rxZtQdBYTIvYW+Zsz+bvi93/NUqH4WoL4AA0VhBw0cc706pAegXdNKpdY4vDXyXFj3+6eg6+lblqnRGO13ezeK5oude24hmz92D4JPj36RuvvpFMSFRhJp514b/nITG2WQPA9VZsQL05twI2tsl3Nqyyx2cIuXo4k3hivO1V9Kk6L4mQNyjIA0n49uYb/N9",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "han_dong",
+        "suspect_name": "韩冬",
+        "role": "温室主管（42岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E3"
+        ],
+        "reply": "（神色骤变、呼吸急促，防线松动）面对你出示的E1(双人生物识别门禁日志)、E3(北门快递冷链箱登记)，……好吧，瞒不住了。面对活体生物认证、北门亲笔放行单和 12 万定金流水，承认与程毅合谋盗卖兰花。 之前关于有人用假指纹膜冒充我开门；凌晨四点一直在宿舍没出过门的话是我编的。",
+        "pressure": 99,
+        "cracked": true,
+        "exposed_contradictions": [
+          "有人用假指纹膜冒充我开门",
+          "凌晨四点一直在宿舍没出过门"
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:21.190672+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "call_14342406428840186904",
+      "name": "interrogate",
+      "arguments": {
+        "present_evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "question": "04:25 是你用自己的账号在中控台手动开启最大雾化遮挡监控，04:26 你本人的活体虹膜和韩冬的指纹在 14 秒内共同打开了 3 号玻璃房门，04:10 你也收到了黑市买家的 12 万定金。你根本没有打盹，说吧，你们是怎么配合把兰花偷走的？",
+        "suspect_id": "cheng_yi"
+      },
+      "timestamp": "2026-12-30T07:23:21.190690+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "call_14342406428840186904",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "cheng_yi",
+        "suspect_name": "程毅",
+        "role": "夜班值班员（29岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reply": "（神色骤变、呼吸急促，防线松动）面对你出示的E1(双人生物识别门禁日志)、E2(自动喷雾与遮蔽日志)、E3(北门快递冷链箱登记)，……好吧，瞒不住了。看到中控台手动开雾记录、活体虹膜日志与同源 12 万转账后当场招供，供出韩冬是主谋、自己是共犯。 之前关于加湿器是系统故障自动起雾；没刷过虹膜进 3 号房的话是我编的。",
+        "pressure": 100,
+        "cracked": true,
+        "exposed_contradictions": [
+          "加湿器是系统故障自动起雾",
+          "没刷过虹膜进 3 号房"
+        ]
+      },
+      "timestamp": "2026-12-30T07:23:21.190705+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "call_14342406428840186797",
+      "name": "analyze_case_board",
+      "arguments": {},
+      "timestamp": "2026-12-30T07:23:21.190714+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "call_14342406428840186797",
+      "name": "analyze_case_board",
+      "output": {
+        "ok": true,
+        "source": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/src/harness/plugin/skills/verdict-investigation/scripts/case_analyzer.py",
+        "analysis": {
+          "coverage": {
+            "locations_searched": 3,
+            "locations_total": 3,
+            "evidence_discovered": 4,
+            "evidence_forensic_checked": 4
+          },
+          "unsearched_locations": [],
+          "unchecked_evidence": [],
+          "suspect_matrix": [
+            {
+              "suspect_id": "cheng_yi",
+              "name": "程毅",
+              "role": "夜班值班员（29岁）",
+              "pressure": 100,
+              "cracked": true,
+              "interrogation_turns": 1,
+              "exposed_contradictions": [
+                "加湿器是系统故障自动起雾",
+                "没刷过虹膜进 3 号房"
+              ]
+            },
+            {
+              "suspect_id": "han_dong",
+              "name": "韩冬",
+              "role": "温室主管（42岁）",
+              "pressure": 99,
+              "cracked": true,
+              "interrogation_turns": 1,
+              "exposed_contradictions": [
+                "有人用假指纹膜冒充我开门",
+                "凌晨四点一直在宿舍没出过门"
+              ]
+            },
+            {
+              "suspect_id": "ye_qing",
+              "name": "叶青",
+              "role": "博士后研究员（30岁）",
+              "pressure": 10,
+              "cracked": false,
+              "interrogation_turns": 0,
+              "exposed_contradictions": []
+            }
+          ],
+          "recommendations": [
+            "检测到多名嫌疑人存在被击穿的谎言且防线突破，请重点评估是否存在多人共谋（用 '+' 连接 culprit_id）。"
+          ]
+        }
+      },
+      "timestamp": "2026-12-30T07:23:21.228198+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "state_update",
+      "step": 3,
+      "state": {
+        "session_id": "sess_c24c3b752802",
+        "case_id": "case-008",
+        "phase": "synthesis",
+        "step": 3,
+        "max_steps": 16,
+        "searched_locations": [
+          "greenhouse",
+          "control_hub",
+          "dorm_gate"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E4",
+          "E2",
+          "E3"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "han_dong": 99,
+          "cheng_yi": 100,
+          "ye_qing": 10
+        },
+        "suspect_cracked": [
+          "han_dong",
+          "cheng_yi"
+        ],
+        "interrogation_turns": 2,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 10112,
+          "output_tokens": 627,
+          "total_tokens": 10739,
+          "llm_calls": 3,
+          "tool_calls": 10,
+          "latency_ms_total": 18142,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:21.228299+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_use",
+      "step": 4,
+      "call_id": "call_319476899451836712__thought__AY89a19Sh+b+Gsgv/XyH1JvfT1cig98hdkXk6n/mopLu4ciS6OCVZWcsLYEojl2t/8mBbYxwl+Yg5xXoEWw3hqutghoKOJzV3Fm6q3ogJCSTJXz/3+iR9IXAkvROZgvMsgTlyTR7SHMQqJxgAuvIlioauEwPYX61QuDSFOGGMEtpdBfh1h5zvQSod/2Tv02xdiR4FPL/8NRCatysQU6SKdsq",
+      "name": "submit_verdict",
+      "arguments": {
+        "confidence": 1,
+        "contradictions": [
+          "韩冬声称凌晨四点在宿舍睡觉、有人盗用其指纹膜，但 E1 鉴证证实 04:26:10 为其本人活体指纹验证通过，且 E3 显示 04:40 其亲笔签署北门放行单。",
+          "程毅声称 04:20 打盹、监控起雾系系统故障且未去过 3 号玻璃房，但 E2 鉴证显示 04:25 系程毅登录中控台账号手动将雾化调至最大遮挡监控，且 E1 证实 04:26:24 其本人活体虹膜通过验证开门。",
+          "韩冬试图嫁祸博士后叶青，但 E4 鉴证核查宿舍楼门禁与校园网日志证实叶青 00:10 回宿舍后至 07:30 未外出，排除其嫌疑；同时 E3 鉴证查明 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万元定金。"
+        ],
+        "culprit_id": "han_dong+cheng_yi",
+        "culprit_name": "韩冬与程毅（双人共谋）",
+        "key_evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reasoning": "本案系温室主管韩冬与夜班值班员程毅为牟取暴利而内外勾结、双人共谋盗卖孤本兰花「翡翠冠」的案件。具体作案经过与证据链如下：\n1. 动机与合谋：韩冬与程毅联系外地花卉黑市买家，于案发当日 04:10 分别在各自银行卡内收到同一境外账户转入的 12 万元定金（E3 鉴证结果）。\n2. 遮蔽监控：04:25，程毅利用值班员权限，使用其本人账号在中控台本地手动将 3 号玻璃房雾化加湿器调至最大，使室内能见度降至 1 米以遮挡监控画面（E2 鉴证结果）。\n3. 活体双人开门盗花：由于 3 号恒温玻璃房需要主管指纹与值班员虹膜在 30 秒内同时通过活体验证，04:26:10 韩冬本人通过活体指纹验证，04:26:24 程毅本人通过活体虹膜验证，两人共同开门进入温室盗走「翡翠冠」，并于 04:29 关闭玻璃房门（E1 鉴证结果）。\n4. 运出园区：04:40，两人将兰花装入温控器绑定外地黑市买家手机号的冷链箱，由假称取「土壤样本」的面包车运出北门，放行单由韩冬亲笔签字放行（E3）。\n5. 排除他嫌与认罪：叶青经宿舍门禁和校园网日志证实 00:10 至 07:30 一直在宿舍未外出（E4），无作案时间。面对完整物证链，韩冬与程毅心理防线彻底崩溃并当场供认合谋盗卖事实。"
+      },
+      "timestamp": "2026-12-30T07:23:35.213172+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "call_id": "call_319476899451836712__thought__AY89a19Sh+b+Gsgv/XyH1JvfT1cig98hdkXk6n/mopLu4ciS6OCVZWcsLYEojl2t/8mBbYxwl+Yg5xXoEWw3hqutghoKOJzV3Fm6q3ogJCSTJXz/3+iR9IXAkvROZgvMsgTlyTR7SHMQqJxgAuvIlioauEwPYX61QuDSFOGGMEtpdBfh1h5zvQSod/2Tv02xdiR4FPL/8NRCatysQU6SKdsq",
+      "name": "submit_verdict",
+      "output": {
+        "ok": true,
+        "status": "verdict_recorded",
+        "verdict": {
+          "case_id": "case-008",
+          "culprit_id": "han_dong+cheng_yi",
+          "culprit_name": "韩冬与程毅（双人共谋）",
+          "key_evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "contradictions": [
+            "韩冬声称凌晨四点在宿舍睡觉、有人盗用其指纹膜，但 E1 鉴证证实 04:26:10 为其本人活体指纹验证通过，且 E3 显示 04:40 其亲笔签署北门放行单。",
+            "程毅声称 04:20 打盹、监控起雾系系统故障且未去过 3 号玻璃房，但 E2 鉴证显示 04:25 系程毅登录中控台账号手动将雾化调至最大遮挡监控，且 E1 证实 04:26:24 其本人活体虹膜通过验证开门。",
+            "韩冬试图嫁祸博士后叶青，但 E4 鉴证核查宿舍楼门禁与校园网日志证实叶青 00:10 回宿舍后至 07:30 未外出，排除其嫌疑；同时 E3 鉴证查明 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万元定金。"
+          ],
+          "reasoning": "本案系温室主管韩冬与夜班值班员程毅为牟取暴利而内外勾结、双人共谋盗卖孤本兰花「翡翠冠」的案件。具体作案经过与证据链如下：\n1. 动机与合谋：韩冬与程毅联系外地花卉黑市买家，于案发当日 04:10 分别在各自银行卡内收到同一境外账户转入的 12 万元定金（E3 鉴证结果）。\n2. 遮蔽监控：04:25，程毅利用值班员权限，使用其本人账号在中控台本地手动将 3 号玻璃房雾化加湿器调至最大，使室内能见度降至 1 米以遮挡监控画面（E2 鉴证结果）。\n3. 活体双人开门盗花：由于 3 号恒温玻璃房需要主管指纹与值班员虹膜在 30 秒内同时通过活体验证，04:26:10 韩冬本人通过活体指纹验证，04:26:24 程毅本人通过活体虹膜验证，两人共同开门进入温室盗走「翡翠冠」，并于 04:29 关闭玻璃房门（E1 鉴证结果）。\n4. 运出园区：04:40，两人将兰花装入温控器绑定外地黑市买家手机号的冷链箱，由假称取「土壤样本」的面包车运出北门，放行单由韩冬亲笔签字放行（E3）。\n5. 排除他嫌与认罪：叶青经宿舍门禁和校园网日志证实 00:10 至 07:30 一直在宿舍未外出（E4），无作案时间。面对完整物证链，韩冬与程毅心理防线彻底崩溃并当场供认合谋盗卖事实。",
+          "confidence": 1.0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:35.213200+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "state_update",
+      "step": 4,
+      "state": {
+        "session_id": "sess_c24c3b752802",
+        "case_id": "case-008",
+        "phase": "verdict",
+        "step": 4,
+        "max_steps": 16,
+        "searched_locations": [
+          "greenhouse",
+          "control_hub",
+          "dorm_gate"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E4",
+          "E2",
+          "E3"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "han_dong": 99,
+          "cheng_yi": 100,
+          "ye_qing": 10
+        },
+        "suspect_cracked": [
+          "han_dong",
+          "cheng_yi"
+        ],
+        "interrogation_turns": 2,
+        "has_verdict": true,
+        "metrics": {
+          "input_tokens": 15104,
+          "output_tokens": 1385,
+          "total_tokens": 16489,
+          "llm_calls": 4,
+          "tool_calls": 11,
+          "latency_ms_total": 32123,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:23:35.213228+00:00",
+      "session_id": "sess_c24c3b752802"
+    },
+    {
+      "type": "result",
+      "session_id": "sess_c24c3b752802",
+      "case_id": "case-008",
+      "result": "{\"case_id\": \"case-008\", \"culprit_id\": \"han_dong+cheng_yi\", \"culprit_name\": \"韩冬与程毅（双人共谋）\", \"key_evidence_ids\": [\"E1\", \"E2\", \"E3\"], \"contradictions\": [\"韩冬声称凌晨四点在宿舍睡觉、有人盗用其指纹膜，但 E1 鉴证证实 04:26:10 为其本人活体指纹验证通过，且 E3 显示 04:40 其亲笔签署北门放行单。\", \"程毅声称 04:20 打盹、监控起雾系系统故障且未去过 3 号玻璃房，但 E2 鉴证显示 04:25 系程毅登录中控台账号手动将雾化调至最大遮挡监控，且 E1 证实 04:26:24 其本人活体虹膜通过验证开门。\", \"韩冬试图嫁祸博士后叶青，但 E4 鉴证核查宿舍楼门禁与校园网日志证实叶青 00:10 回宿舍后至 07:30 未外出，排除其嫌疑；同时 E3 鉴证查明 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万元定金。\"], \"reasoning\": \"本案系温室主管韩冬与夜班值班员程毅为牟取暴利而内外勾结、双人共谋盗卖孤本兰花「翡翠冠」的案件。具体作案经过与证据链如下：\\n1. 动机与合谋：韩冬与程毅联系外地花卉黑市买家，于案发当日 04:10 分别在各自银行卡内收到同一境外账户转入的 12 万元定金（E3 鉴证结果）。\\n2. 遮蔽监控：04:25，程毅利用值班员权限，使用其本人账号在中控台本地手动将 3 号玻璃房雾化加湿器调至最大，使室内能见度降至 1 米以遮挡监控画面（E2 鉴证结果）。\\n3. 活体双人开门盗花：由于 3 号恒温玻璃房需要主管指纹与值班员虹膜在 30 秒内同时通过活体验证，04:26:10 韩冬本人通过活体指纹验证，04:26:24 程毅本人通过活体虹膜验证，两人共同开门进入温室盗走「翡翠冠」，并于 04:29 关闭玻璃房门（E1 鉴证结果）。\\n4. 运出园区：04:40，两人将兰花装入温控器绑定外地黑市买家手机号的冷链箱，由假称取「土壤样本」的面包车运出北门，放行单由韩冬亲笔签字放行（E3）。\\n5. 排除他嫌与认罪：叶青经宿舍门禁和校园网日志证实 00:10 至 07:30 一直在宿舍未外出（E4），无作案时间。面对完整物证链，韩冬与程毅心理防线彻底崩溃并当场供认合谋盗卖事实。\", \"confidence\": 1.0}",
+      "verdict": {
+        "case_id": "case-008",
+        "culprit_id": "han_dong+cheng_yi",
+        "culprit_name": "韩冬与程毅（双人共谋）",
+        "key_evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "contradictions": [
+          "韩冬声称凌晨四点在宿舍睡觉、有人盗用其指纹膜，但 E1 鉴证证实 04:26:10 为其本人活体指纹验证通过，且 E3 显示 04:40 其亲笔签署北门放行单。",
+          "程毅声称 04:20 打盹、监控起雾系系统故障且未去过 3 号玻璃房，但 E2 鉴证显示 04:25 系程毅登录中控台账号手动将雾化调至最大遮挡监控，且 E1 证实 04:26:24 其本人活体虹膜通过验证开门。",
+          "韩冬试图嫁祸博士后叶青，但 E4 鉴证核查宿舍楼门禁与校园网日志证实叶青 00:10 回宿舍后至 07:30 未外出，排除其嫌疑；同时 E3 鉴证查明 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万元定金。"
+        ],
+        "reasoning": "本案系温室主管韩冬与夜班值班员程毅为牟取暴利而内外勾结、双人共谋盗卖孤本兰花「翡翠冠」的案件。具体作案经过与证据链如下：\n1. 动机与合谋：韩冬与程毅联系外地花卉黑市买家，于案发当日 04:10 分别在各自银行卡内收到同一境外账户转入的 12 万元定金（E3 鉴证结果）。\n2. 遮蔽监控：04:25，程毅利用值班员权限，使用其本人账号在中控台本地手动将 3 号玻璃房雾化加湿器调至最大，使室内能见度降至 1 米以遮挡监控画面（E2 鉴证结果）。\n3. 活体双人开门盗花：由于 3 号恒温玻璃房需要主管指纹与值班员虹膜在 30 秒内同时通过活体验证，04:26:10 韩冬本人通过活体指纹验证，04:26:24 程毅本人通过活体虹膜验证，两人共同开门进入温室盗走「翡翠冠」，并于 04:29 关闭玻璃房门（E1 鉴证结果）。\n4. 运出园区：04:40，两人将兰花装入温控器绑定外地黑市买家手机号的冷链箱，由假称取「土壤样本」的面包车运出北门，放行单由韩冬亲笔签字放行（E3）。\n5. 排除他嫌与认罪：叶青经宿舍门禁和校园网日志证实 00:10 至 07:30 一直在宿舍未外出（E4），无作案时间。面对完整物证链，韩冬与程毅心理防线彻底崩溃并当场供认合谋盗卖事实。",
+        "confidence": 1.0
+      },
+      "metrics": {
+        "input_tokens": 15104,
+        "output_tokens": 1385,
+        "total_tokens": 16489,
+        "llm_calls": 4,
+        "tool_calls": 11,
+        "latency_ms_total": 32123,
+        "compactions": 0
+      },
+      "duration_ms": 32175,
+      "steps": 4,
+      "timestamp": "2026-12-30T07:23:35.216123+00:00"
+    }
+  ],
+  "evaluation": {
+    "case_id": "case-008",
+    "split": "test",
+    "title": "生物温室罕见兰花失窃案",
+    "verdict_type": "collusion",
+    "predicted_culprit": "han_dong+cheng_yi",
+    "expected_culprit": "han_dong+cheng_yi",
+    "format_valid": true,
+    "culprit_exact": true,
+    "culprit_score": 1.0,
+    "evidence_f1": 1.0,
+    "evidence_recall": 1.0,
+    "evidence_precision": 1.0,
+    "reasoning_score": 1.0,
+    "composite_score": 100.0,
+    "steps": 4,
+    "total_tokens": 16489,
+    "duration_ms": 32175,
+    "details": {
+      "matched_evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "expected_evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "matched_motive_keywords": [
+        "黑市",
+        "盗卖",
+        "定金",
+        "共谋"
+      ]
+    },
+    "rep": 1,
+    "run_path": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072335_case-008_v0-baseline-live_sess_c24.json"
+  }
+}

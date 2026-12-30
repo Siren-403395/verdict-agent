@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VERDICT AGENT · 暗黑档案室与 RSI 探案审讯台</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-elev: #121620;
+    --bg-card: #161b27;
+    --bg-hover: #1d2434;
+    --border: #263044;
+    --border-soft: #1d2536;
+    --text: #e6ebf5;
+    --text-muted: #93a1bc;
+    --text-dim: #667591;
+    --amber: #e6a23c;
+    --amber-soft: rgba(230, 162, 60, 0.14);
+    --crimson: #e55353;
+    --crimson-soft: rgba(229, 83, 83, 0.14);
+    --emerald: #34c785;
+    --emerald-soft: rgba(52, 199, 133, 0.14);
+    --indigo: #7c8cff;
+    --indigo-soft: rgba(124, 140, 255, 0.14);
+    --cyan: #38bdf8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 14px; line-height: 1.55;
+    min-height: 100vh;
+  }
+  button, select, input, textarea { font-family: inherit; color: inherit; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 24px;
+    background: rgba(11, 13, 18, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-seal {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #2b1d12 0%, #4b2d12 100%);
+    border: 1px solid rgba(230, 162, 60, 0.55);
+    display: grid; place-items: center; color: var(--amber); font-weight: 800; font-family: var(--mono);
+    letter-spacing: -0.5px; box-shadow: 0 0 18px rgba(230, 162, 60, 0.15);
+  }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+
+  .mode-tabs {
+    display: inline-flex; background: var(--bg-elev); padding: 4px;
+    border-radius: 10px; border: 1px solid var(--border);
+  }
+  .mode-tab {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .mode-tab:hover { color: var(--text); }
+  .mode-tab.active {
+    background: var(--bg-hover); color: var(--amber);
+    box-shadow: inset 0 0 0 1px rgba(230, 162, 60, 0.35);
+  }
+
+  .status-pills { display: flex; align-items: center; gap: 8px; }
+  .pill {
+    font-size: 11px; font-family: var(--mono); padding: 4px 10px; border-radius: 999px;
+    background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-muted);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+  .dot.amber { background: var(--amber); }
+
+  /* Layout */
+  .shell {
+    max-width: 1460px; margin: 0 auto; padding: 18px 24px 40px;
+  }
+  .control-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; border-radius: 12px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .label-mini { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; }
+  select, input[type="text"], textarea {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; font-size: 13px; outline: none; max-width: 100%;
+  }
+  @media (max-width: 820px) {
+    .topbar { flex-wrap: wrap; padding: 10px 14px; }
+    .mode-tabs { width: 100%; justify-content: space-between; }
+    .mode-tab { flex: 1; padding: 6px 8px; font-size: 12px; }
+    .case-banner { grid-template-columns: 1fr; }
+    .delta-strip { grid-template-columns: repeat(2, 1fr); }
+    .control-bar select { min-width: 0 !important; width: 100%; }
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--amber); }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { background: var(--bg-hover); border-color: #3a4966; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #d98c24 0%, #b86c14 100%);
+    border-color: rgba(230, 162, 60, 0.7); color: #0b0d12; font-weight: 700;
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); background: linear-gradient(135deg, #e69d35 0%, #c8791c 100%); }
+  .btn-danger {
+    background: var(--crimson-soft); border-color: rgba(229, 83, 83, 0.5); color: #ff8c8c;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    font-family: var(--mono);
+  }
+  .badge-train { background: var(--indigo-soft); color: #a5b4fc; border: 1px solid rgba(124,140,255,0.3); }
+  .badge-test { background: var(--amber-soft); color: #f6c46a; border: 1px solid rgba(230,162,60,0.35); }
+  .badge-guardrail { background: var(--crimson-soft); color: #fca5a5; border: 1px solid rgba(229,83,83,0.35); }
+  .badge-pass { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52,199,133,0.4); }
+  .badge-miss { background: var(--crimson-soft); color: #fca5a5; border: 1px solid rgba(229,83,83,0.4); }
+
+  /* Case Banner */
+  .case-banner {
+    background: linear-gradient(180deg, #151a26 0%, #11151f 100%);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px; margin-bottom: 16px;
+    display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+  }
+  .case-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .case-meta { font-size: 12px; color: var(--text-dim); margin-top: 4px; font-family: var(--mono); }
+  .case-brief { margin-top: 8px; color: #c7d2e6; font-size: 13.5px; }
+
+  .kpi-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kpi-box {
+    min-width: 92px; padding: 8px 12px; border-radius: 10px;
+    background: rgba(11, 13, 18, 0.65); border: 1px solid var(--border-soft);
+    text-align: right;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-dim); }
+  .kpi-val { font-size: 17px; font-weight: 700; font-family: var(--mono); color: var(--text); margin-top: 2px; }
+  .kpi-val.amber { color: var(--amber); }
+  .kpi-val.emerald { color: var(--emerald); }
+
+  /* Main 3-column workbench */
+  .grid-3 {
+    display: grid; grid-template-columns: 320px 1fr 360px; gap: 16px; align-items: start;
+  }
+  @media (max-width: 1180px) {
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden;
+  }
+  .panel-hd {
+    padding: 11px 15px; border-bottom: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.015);
+  }
+  .panel-title { font-size: 13px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; gap: 7px; }
+  .panel-bd { padding: 14px 15px; }
+  .scroll-y { max-height: 640px; overflow-y: auto; }
+
+  /* Locations & Evidence Cards */
+  .loc-item, .ev-card, .sus-card {
+    background: var(--bg-card); border: 1px solid var(--border-soft);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    transition: border-color 0.15s ease;
+  }
+  .loc-item.searched { border-color: rgba(52, 199, 133, 0.35); }
+  .ev-card.forensic { border-color: rgba(230, 162, 60, 0.45); }
+  .ev-card.selectable { cursor: pointer; }
+  .ev-card.selected { border-color: var(--amber); background: rgba(230, 162, 60, 0.08); }
+
+  .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .item-name { font-weight: 600; font-size: 13px; }
+  .item-desc { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+  .forensic-box {
+    margin-top: 7px; padding: 7px 9px; border-radius: 7px;
+    background: rgba(230, 162, 60, 0.08); border-left: 2px solid var(--amber);
+    font-size: 12px; color: #f6d598;
+  }
+
+  /* Suspect Cards */
+  .sus-head { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .pressure-wrap { margin-top: 8px; }
+  .pressure-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+  .pressure-bar {
+    height: 6px; border-radius: 999px; background: #1e2638; overflow: hidden; margin-top: 4px;
+  }
+  .pressure-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  /* Stream Timeline */
+  .event-item {
+    border-left: 2px solid var(--border); padding: 2px 0 14px 14px; margin-left: 6px;
+    position: relative;
+  }
+  .event-item::before {
+    content: ""; position: absolute; left: -6px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--indigo);
+    border: 2px solid var(--bg-elev);
+  }
+  .event-item.tool::before { background: var(--amber); }
+  .event-item.interrogate::before { background: var(--crimson); }
+  .event-item.verdict::before { background: var(--emerald); }
+  .ev-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-weight: 700; color: var(--text);
+  }
+  .ev-meta { font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+  .ev-body {
+    margin-top: 6px; background: var(--bg-card); border: 1px solid var(--border-soft);
+    border-radius: 9px; padding: 9px 11px; font-size: 12.5px; color: #d1dbee;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .ev-reply {
+    margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+    background: rgba(229, 83, 83, 0.08); border-left: 2px solid var(--crimson);
+    font-size: 12.5px; color: #f6c2c2;
+  }
+
+  /* Verdict Stamp Card */
+  .verdict-card {
+    background: linear-gradient(135deg, rgba(52, 199, 133, 0.08) 0%, rgba(22, 27, 39, 0.95) 60%);
+    border: 1px solid rgba(52, 199, 133, 0.45); border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 14px; position: relative;
+  }
+  .verdict-card.miss {
+    background: linear-gradient(135deg, rgba(229, 83, 83, 0.1) 0%, rgba(22, 27, 39, 0.95) 60%);
+    border-color: rgba(229, 83, 83, 0.45);
+  }
+  .stamp {
+    position: absolute; right: 14px; top: 12px;
+    border: 2px solid var(--emerald); color: var(--emerald);
+    padding: 2px 9px; border-radius: 6px; font-family: var(--mono); font-weight: 800; font-size: 12px;
+    transform: rotate(-6deg); opacity: 0.9;
+  }
+  .stamp.miss { border-color: var(--crimson); color: var(--crimson); }
+
+  /* PK Dual Mode */
+  .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 980px) { .pk-grid { grid-template-columns: 1fr; } }
+  .delta-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  .delta-card {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .delta-val { font-size: 20px; font-weight: 800; font-family: var(--mono); margin-top: 4px; }
+  .delta-good { color: var(--emerald); }
+  .delta-bad { color: var(--crimson); }
+  .delta-flat { color: var(--text-muted); }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--text-muted); font-size: 12.5px; }
+  .empty-state {
+    padding: 36px 20px; text-align: center; color: var(--text-dim); font-size: 13px;
+  }
+  .section-sub {
+    font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase;
+    letter-spacing: 0.7px; margin: 12px 0 8px;
+  }
+  .section-sub:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-seal">VA</div>
+    <div>
+      <div class="brand-title">VERDICT AGENT · 探案审讯智能体控制台</div>
+      <div class="brand-sub">Harness Engineering · State Machine · Fornax Eval &amp; RSI</div>
+    </div>
+  </div>
+
+  <nav class="mode-tabs" role="tablist">
+    <button class="mode-tab active" data-mode="watch">AI 实时破案观战</button>
+    <button class="mode-tab" data-mode="human">亲自上场审讯</button>
+    <button class="mode-tab" data-mode="pk">双屏 PK 回放</button>
+  </nav>
+
+  <div class="status-pills">
+    <span class="pill"><span class="dot" id="healthDot"></span><span id="healthModel">加载中...</span></span>
+    <span class="pill" id="healthVersion">v0.1.0</span>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ===================== MODE 1: AI LIVE WATCH ===================== -->
+  <section id="view-watch">
+    <div class="control-bar">
+      <div class="control-group">
+        <span class="label-mini">选择案卷</span>
+        <select id="watchCaseSelect" style="min-width: 290px;"></select>
+        <span class="label-mini">嫌疑人引擎</span>
+        <select id="watchSuspectMode">
+          <option value="sim">规则仿真（可复现 RSI）</option>
+          <option value="llm">LLM 角色扮演</option>
+        </select>
+        <span class="label-mini">回放已有记录</span>
+        <select id="watchRunSelect" style="min-width: 240px;">
+          <option value="">-- 选择已保存回放 --</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button class="btn" id="btnWatchMock">离线快速演示</button>
+        <button class="btn btn-primary" id="btnWatchLive">▶ 启动 AI 实时破案</button>
+      </div>
+    </div>
+
+    <div class="case-banner" id="watchBanner">
+      <div>
+        <div class="case-title" id="watchTitle">正在加载案卷...</div>
+        <div class="case-meta" id="watchMeta"></div>
+        <div class="case-brief" id="watchBrief"></div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="kpi-label">当前阶段</div><div class="kpi-val amber" id="kpiPhase">待命</div></div>
+        <div class="kpi-box"><div class="kpi-label">调查步数</div><div class="kpi-val" id="kpiSteps">0</div></div>
+        <div class="kpi-box"><div class="kpi-label">Token 消耗</div><div class="kpi-val" id="kpiTokens">0</div></div>
+        <div class="kpi-box"><div class="kpi-label">综合质量分</div><div class="kpi-val emerald" id="kpiScore">--</div></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <!-- Left: Locations & Evidence -->
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title">📁 现场与证物档案板</span>
+          <span class="ev-meta" id="watchEvCount">0 件证物</span>
+        </div>
+        <div class="panel-bd scroll-y" id="watchEvidencePane"></div>
+      </div>
+
+      <!-- Center: Live Stream Timeline -->
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title">🕵️ AI 侦探思维链与审讯实况</span>
+          <span class="ev-meta" id="watchStreamStatus">就绪</span>
+        </div>
+        <div class="panel-bd scroll-y" id="watchTimelinePane">
+          <div class="empty-state">点击右上角「启动 AI 实时破案」观看 Agent 自主勘查、鉴证、审讯与结案；也可直接从「回放已有记录」加载历史运行轨迹。</div>
+        </div>
+      </div>
+
+      <!-- Right: Suspects & Verdict -->
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title">🎭 嫌疑人防线与结案判决</span>
+          <span class="ev-meta" id="watchSusCount">0 名嫌疑人</span>
+        </div>
+        <div class="panel-bd scroll-y" id="watchSuspectPane"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODE 2: HUMAN DETECTIVE ===================== -->
+  <section id="view-human" class="hidden">
+    <div class="control-bar">
+      <div class="control-group">
+        <span class="label-mini">挑战案卷</span>
+        <select id="humanCaseSelect" style="min-width: 290px;"></select>
+        <span class="label-mini">嫌疑人引擎</span>
+        <select id="humanSuspectMode">
+          <option value="sim">规则仿真（即时响应）</option>
+          <option value="llm">LLM 角色扮演</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button class="btn btn-primary" id="btnHumanStart">开始 / 重置本案调查</button>
+      </div>
+    </div>
+
+    <div class="case-banner" id="humanBanner">
+      <div>
+        <div class="case-title" id="humanTitle">选择案卷后开始亲自审讯</div>
+        <div class="case-meta" id="humanMeta"></div>
+        <div class="case-brief" id="humanBrief"></div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="kpi-label">已用行动</div><div class="kpi-val" id="humanSteps">0</div></div>
+        <div class="kpi-box"><div class="kpi-label">已获证物</div><div class="kpi-val amber" id="humanEvStat">0</div></div>
+        <div class="kpi-box"><div class="kpi-label">判案得分</div><div class="kpi-val emerald" id="humanScore">--</div></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <!-- Left: Interactive scene search + evidence cards -->
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title">🔍 现场勘查 &amp; 证物（点击选中出示）</span>
+        </div>
+        <div class="panel-bd scroll-y" id="humanLeftPane"></div>
+      </div>
+
+      <!-- Center: Interrogation room -->
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title">💬 审讯室对话记录</span>
+          <span class="ev-meta" id="humanSelectedEvHint">未选中出示证物</span>
+        </div>
+        <div class="panel-bd">
+          <div class="scroll-y" style="max-height: 390px; margin-bottom: 12px;" id="humanChatLog">
+            <div class="empty-state">先在左侧搜查现场或鉴证物证，然后在下方选择嫌疑人并勾选证物展开质询。</div>
+          </div>
+          <div style="border-top: 1px solid var(--border-soft); padding-top: 12px;">
+            <div class="control-group" style="margin-bottom: 8px;">
+              <select id="humanSuspectSelect" style="flex: 1;"></select>
+              <button class="btn" id="btnHumanAnalyze">调用案情分析板</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="humanQuestionInput" placeholder="输入质询问题（可先在左侧点击勾选要当面出示的证物）..." style="flex: 1;" />
+              <button class="btn btn-primary" id="btnHumanAsk">发起审讯</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Suspects + Submit Verdict form -->
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title">⚖️ 嫌疑人状态 &amp; 提交结案</span>
+        </div>
+        <div class="panel-bd scroll-y" id="humanRightPane"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODE 3: DUAL PK REPLAY ===================== -->
+  <section id="view-pk" class="hidden">
+    <div class="control-bar">
+      <div class="control-group">
+        <span class="label-mini">版本 A（Baseline）</span>
+        <select id="pkSelectA" style="min-width: 280px;"></select>
+        <span class="label-mini">版本 B（Candidate）</span>
+        <select id="pkSelectB" style="min-width: 280px;"></select>
+      </div>
+      <div class="control-group">
+        <button class="btn" id="btnPkRefresh">刷新运行列表</button>
+        <button class="btn btn-primary" id="btnPkCompare">对比两个版本</button>
+      </div>
+    </div>
+
+    <div class="delta-strip" id="pkDeltaStrip">
+      <div class="delta-card"><div class="kpi-label">综合质量分变化 (B - A)</div><div class="delta-val delta-flat" id="pkDeltaScore">--</div></div>
+      <div class="delta-card"><div class="kpi-label">关键证据 F1 变化</div><div class="delta-val delta-flat" id="pkDeltaEv">--</div></div>
+      <div class="delta-card"><div class="kpi-label">调查步数变化</div><div class="delta-val delta-flat" id="pkDeltaSteps">--</div></div>
+      <div class="delta-card"><div class="kpi-label">Token 消耗变化</div><div class="delta-val delta-flat" id="pkDeltaTokens">--</div></div>
+    </div>
+
+    <div class="control-bar" style="padding: 10px 16px;">
+      <div class="control-group" style="width: 100%; justify-content: space-between;">
+        <span class="label-mini">同步步进回放滑块</span>
+        <input type="range" id="pkStepSlider" min="1" max="20" value="20" style="flex: 1; margin: 0 14px;" />
+        <span class="ev-meta" id="pkStepLabel">显示全部步骤</span>
+      </div>
+    </div>
+
+    <div class="pk-grid">
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title" id="pkTitleA">版本 A 轨迹</span>
+          <span class="ev-meta" id="pkMetaA">--</span>
+        </div>
+        <div class="panel-bd scroll-y" id="pkBodyA"><div class="empty-state">请选择两次运行记录进行双屏对照。</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd">
+          <span class="panel-title" id="pkTitleB">版本 B 轨迹</span>
+          <span class="ev-meta" id="pkMetaB">--</span>
+        </div>
+        <div class="panel-bd scroll-y" id="pkBodyB"><div class="empty-state">请选择两次运行记录进行双屏对照。</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const state = {
+  cases: [],
+  runs: [],
+  watchDossier: null,
+  watchEvents: [],
+  watchVerdict: null,
+  watchEvaluation: null,
+  watchES: null,
+  humanSessionId: null,
+  humanDossier: null,
+  humanSelectedEvidence: new Set(),
+  humanChatLog: [],
+  humanEvaluation: null,
+  pkRunA: null,
+  pkRunB: null,
+};
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function splitBadge(split) {
+  const cls = split === "train" ? "badge-train" : split === "test" ? "badge-test" : "badge-guardrail";
+  return `<span class="badge ${cls}">${esc(split || "case")}</span>`;
+}
+
+function pressureColor(p) {
+  if (p >= 75) return "#e55353";
+  if (p >= 45) return "#e6a23c";
+  return "#7c8cff";
+}
+
+async function apiGet(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+async function apiPost(url, body) {
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+/* ==================== TAB SWITCHING ==================== */
+document.querySelectorAll(".mode-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const m = btn.dataset.mode;
+    ["watch", "human", "pk"].forEach(k => {
+      document.getElementById(`view-${k}`).classList.toggle("hidden", k !== m);
+    });
+    if (m === "human" && !state.humanSessionId) startHumanSession();
+    if (m === "pk") loadRunsList().then(() => { if (!state.pkRunA && state.runs.length >= 2) runPkCompare(); });
+  });
+});
+
+/* ==================== INIT ==================== */
+async function bootstrap() {
+  try {
+    const h = await apiGet("/api/health");
+    document.getElementById("healthModel").textContent = `${h.default_model} (${h.has_api_key ? "Live" : "Mock Fallback"})`;
+    document.getElementById("healthVersion").textContent = `v${h.version}`;
+    document.getElementById("healthDot").className = h.has_api_key ? "dot" : "dot amber";
+  } catch (e) {
+    document.getElementById("healthModel").textContent = "服务离线";
+  }
+
+  const cData = await apiGet("/api/cases");
+  state.cases = cData.cases || [];
+
+  const watchSel = document.getElementById("watchCaseSelect");
+  const humanSel = document.getElementById("humanCaseSelect");
+  const opts = state.cases.map(c => `<option value="${esc(c.case_id)}">[${esc(c.split)}] ${esc(c.case_id)} · ${esc(c.title)}</option>`).join("");
+  watchSel.innerHTML = opts;
+  humanSel.innerHTML = opts;
+
+  watchSel.addEventListener("change", () => loadWatchPreview(watchSel.value));
+  await loadRunsList();
+
+  if (state.runs.length > 0) {
+    // Auto-load most recent saved run so users see rich content immediately
+    const latest = state.runs[0];
+    watchSel.value = latest.case_id;
+    document.getElementById("watchRunSelect").value = latest.run_id;
+    await loadSavedRunIntoWatch(latest.run_id);
+  } else if (state.cases.length > 0) {
+    await loadWatchPreview(state.cases[0].case_id);
+  }
+}
+
+async function loadRunsList() {
+  const data = await apiGet("/api/runs");
+  state.runs = data.runs || [];
+  const label = r => {
+    const sc = r.evaluation && r.evaluation.composite_score != null ? `${r.evaluation.composite_score}分` : "未评";
+    const ok = r.evaluation && r.evaluation.culprit_exact ? "✓" : (r.evaluation && r.evaluation.composite_score != null ? "✗" : "•");
+    return `${ok} [${r.tag}] ${r.case_id} (${sc}, ${r.steps}步, ${r.total_tokens}tok)`;
+  };
+  const runOpts = state.runs.map(r => `<option value="${esc(r.run_id)}">${esc(label(r))}</option>`).join("");
+  document.getElementById("watchRunSelect").innerHTML = `<option value="">-- 选择已保存回放 (${state.runs.length}) --</option>` + runOpts;
+  document.getElementById("pkSelectA").innerHTML = runOpts || `<option value="">暂无运行记录</option>`;
+  document.getElementById("pkSelectB").innerHTML = runOpts || `<option value="">暂无运行记录</option>`;
+  if (state.runs.length >= 2) {
+    document.getElementById("pkSelectA").selectedIndex = 1;
+    document.getElementById("pkSelectB").selectedIndex = 0;
+  }
+}
+
+/* ==================== MODE 1: AI LIVE WATCH ==================== */
+async function loadWatchPreview(caseId) {
+  const data = await apiGet(`/api/cases/${encodeURIComponent(caseId)}`);
+  state.watchDossier = data.dossier;
+  state.watchEvents = [];
+  state.watchVerdict = null;
+  state.watchEvaluation = null;
+  renderWatchAll(data.meta);
+  document.getElementById("watchTimelinePane").innerHTML =
+    `<div class="empty-state">已载入案卷「${esc(data.dossier.title)}」。点击「启动 AI 实时破案」开始流式观战。</div>`;
+  document.getElementById("kpiPhase").textContent = "待命";
+  document.getElementById("kpiSteps").textContent = "0";
+  document.getElementById("kpiTokens").textContent = "0";
+  document.getElementById("kpiScore").textContent = "--";
+}
+
+function renderWatchAll(meta) {
+  const d = state.watchDossier;
+  if (!d) return;
+  const cm = state.cases.find(x => x.case_id === d.case_id) || meta || {};
+  document.getElementById("watchTitle").innerHTML = `${esc(d.title)} ${splitBadge(cm.split)}`;
+  document.getElementById("watchMeta").textContent = `${d.case_id} · ${d.setting} · 案发时间 ${d.incident_time}`;
+  document.getElementById("watchBrief").textContent = d.brief;
+
+  // Evidence & Locations
+  const evPane = document.getElementById("watchEvidencePane");
+  const locHtml = (d.locations || []).map(l => `
+    <div class="loc-item ${l.searched ? "searched" : ""}">
+      <div class="item-top">
+        <span class="item-name">📍 ${esc(l.name)}</span>
+        <span class="badge ${l.searched ? "badge-pass" : ""}">${l.searched ? "已勘查" : "未勘查"}</span>
+      </div>
+      <div class="item-desc">${esc(l.description)}</div>
+    </div>
+  `).join("");
+
+  const evs = d.initial_and_discovered_evidence || [];
+  document.getElementById("watchEvCount").textContent = `${evs.length} 件已发现`;
+  const evHtml = evs.map(e => {
+    const fObj = e.forensic_result || {};
+    const fLines = Object.entries(fObj).map(([k, v]) => `<div><strong>[${esc(k)}]</strong> ${esc(v)}</div>`).join("");
+    return `
+      <div class="ev-card ${e.forensic_checked ? "forensic" : ""}">
+        <div class="item-top">
+          <span class="item-name">${esc(e.id)} · ${esc(e.name)}</span>
+          <span class="badge ${e.forensic_checked ? "badge-test" : ""}">${e.forensic_checked ? "已鉴证" : "待鉴证"}</span>
+        </div>
+        <div class="item-desc">${esc(e.summary)}</div>
+        ${fLines ? `<div class="forensic-box">${fLines}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+  evPane.innerHTML = `<div class="section-sub">案发现场 (${(d.locations||[]).length})</div>${locHtml}<div class="section-sub">物证清单 (${evs.length})</div>${evHtml}`;
+
+  // Suspects + Verdict
+  const susPane = document.getElementById("watchSuspectPane");
+  const susList = d.suspects || [];
+  document.getElementById("watchSusCount").textContent = `${susList.length} 名嫌疑人`;
+
+  let verdictHtml = "";
+  if (state.watchVerdict) {
+    const v = state.watchVerdict;
+    const ev = state.watchEvaluation;
+    const isPass = ev ? ev.culprit_exact : true;
+    const stampTxt = ev ? (ev.culprit_exact ? `PASS · ${ev.composite_score}` : `MISS · ${ev.composite_score}`) : "VERDICT";
+    verdictHtml = `
+      <div class="verdict-card ${isPass ? "" : "miss"}">
+        <div class="stamp ${isPass ? "" : "miss"}">${esc(stampTxt)}</div>
+        <div class="section-sub" style="margin-top:0;">最终结案判决</div>
+        <div style="font-size:15px; font-weight:700; margin-bottom:6px;">真凶结论：${esc(v.culprit_name)} <span class="ev-meta">(${esc(v.culprit_id)})</span></div>
+        <div class="item-desc"><strong>关键物证：</strong>${esc((v.key_evidence_ids || []).join(", "))}</div>
+        <div class="item-desc" style="margin-top:6px;"><strong>核心推理：</strong>${esc(v.reasoning)}</div>
+        ${ev ? `<div class="ev-meta" style="margin-top:8px;">标准答案: ${esc(ev.expected_culprit)} · 证据 F1: ${(ev.evidence_f1*100).toFixed(0)}% · 推理分: ${(ev.reasoning_score*100).toFixed(0)}%</div>` : ""}
+      </div>
+    `;
+  }
+
+  const susHtml = susList.map(s => {
+    const p = Math.min(100, Math.max(0, s.pressure || 0));
+    return `
+      <div class="sus-card">
+        <div class="sus-head">
+          <div class="avatar" style="background:${esc(s.avatar_color || "#6366f1")}">${esc((s.name||"?").slice(0,1))}</div>
+          <div style="flex:1;">
+            <div class="item-top">
+              <span class="item-name">${esc(s.name)}</span>
+              ${s.cracked ? `<span class="badge badge-miss">防线突破</span>` : `<span class="ev-meta">${esc(s.id)}</span>`}
+            </div>
+            <div class="ev-meta">${esc(s.role)}</div>
+          </div>
+        </div>
+        <div class="item-desc">「${esc(s.initial_statement)}」</div>
+        <div class="pressure-wrap">
+          <div class="pressure-meta"><span>心理防线压力</span><span>${p}%</span></div>
+          <div class="pressure-bar"><div class="pressure-fill" style="width:${p}%; background:${pressureColor(p)};"></div></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  susPane.innerHTML = verdictHtml + `<div class="section-sub">嫌疑人心理仪</div>` + susHtml;
+}
+
+function renderEventCard(ev) {
+  const t = ev.type;
+  if (t === "init") {
+    return `<div class="event-item"><div class="ev-head"><span>📌 接手案件 · 会话初始化</span><span class="ev-meta">${esc(ev.model || "")} · ${esc(ev.session_id || "")}</span></div><div class="ev-body">开始调查「${esc(ev.case_title || ev.case_id)}」，嫌疑人模式：${esc(ev.suspect_mode || "sim")}</div></div>`;
+  }
+  if (t === "assistant") {
+    return `<div class="event-item"><div class="ev-head"><span>🧠 侦探推理 · Step ${ev.step}</span><span class="ev-meta">${ev.usage ? `${ev.usage.total_tokens} tok · ${ev.usage.latency_ms}ms` : ""}</span></div><div class="ev-body">${esc(ev.text)}</div></div>`;
+  }
+  if (t === "tool_use") {
+    const cls = ev.name === "interrogate" ? "interrogate" : ev.name === "submit_verdict" ? "verdict" : "tool";
+    return `<div class="event-item ${cls}"><div class="ev-head"><span>🛠️ 调用工具：${esc(ev.name)}</span><span class="ev-meta">Step ${ev.step}</span></div><div class="ev-body" style="font-family:var(--mono); font-size:11.5px;">${esc(JSON.stringify(ev.arguments || {}, null, 2))}</div></div>`;
+  }
+  if (t === "tool_result") {
+    const o = ev.output || {};
+    if (ev.name === "interrogate" && o.ok) {
+      return `<div class="event-item interrogate"><div class="ev-head"><span>🗣️ 嫌疑人回话：${esc(o.suspect_name)}</span><span class="ev-meta">压力 ${o.pressure}% ${o.cracked ? "· 已突破!" : ""}</span></div><div class="ev-reply">${esc(o.reply)}</div></div>`;
+    }
+    if (ev.name === "forensic_check" && o.ok) {
+      return `<div class="event-item tool"><div class="ev-head"><span>🔬 鉴证报告：${esc(o.evidence_id)} ${esc(o.evidence_name)}</span><span class="ev-meta">Step ${ev.step}</span></div><div class="ev-body">${esc(JSON.stringify(o.forensic_report || {}, null, 2))}</div></div>`;
+    }
+    if (ev.name === "search_scene" && o.ok) {
+      const found = (o.newly_discovered_evidence || []).map(x => `${x.id} ${x.name}`).join("、") || "无新增隐藏物证";
+      return `<div class="event-item tool"><div class="ev-head"><span>🔍 现场勘查：${esc(o.location_name)}</span><span class="ev-meta">Step ${ev.step}</span></div><div class="ev-body">发现：${esc(found)}</div></div>`;
+    }
+    if (ev.name === "analyze_case_board" && o.ok) {
+      const recs = (o.analysis && o.analysis.recommendations) || [];
+      return `<div class="event-item tool"><div class="ev-head"><span>🧩 案情分析板输出</span><span class="ev-meta">Step ${ev.step}</span></div><div class="ev-body">${esc(recs.join("\n") || JSON.stringify(o.analysis || {}, null, 2))}</div></div>`;
+    }
+    if (ev.name === "submit_verdict" && o.ok) {
+      const v = o.verdict || {};
+      return `<div class="event-item verdict"><div class="ev-head"><span>⚖️ 提交最终结案判决</span><span class="ev-meta">Step ${ev.step}</span></div><div class="ev-body">真凶：${esc(v.culprit_name)} (${esc(v.culprit_id)})\n关键证据：${esc((v.key_evidence_ids||[]).join(", "))}\n推理：${esc(v.reasoning)}</div></div>`;
+    }
+    return `<div class="event-item tool"><div class="ev-head"><span>📦 工具返回：${esc(ev.name)}</span><span class="ev-meta">Step ${ev.step}</span></div><div class="ev-body">${esc(JSON.stringify(o).slice(0, 360))}</div></div>`;
+  }
+  if (t === "system") {
+    return `<div class="event-item"><div class="ev-head"><span>⚙️ 系统事件</span></div><div class="ev-body">${esc(ev.message || "")}</div></div>`;
+  }
+  if (t === "result") {
+    return `<div class="event-item verdict"><div class="ev-head"><span>🏁 调查闭环完成</span><span class="ev-meta">${ev.steps} 步 · ${ev.metrics ? ev.metrics.total_tokens : 0} tok · ${ev.duration_ms}ms</span></div></div>`;
+  }
+  return "";
+}
+
+function applyEventToDossier(ev) {
+  const d = state.watchDossier;
+  if (!d) return;
+  if (ev.type === "init" && ev.dossier) {
+    state.watchDossier = ev.dossier;
+    return;
+  }
+  if (ev.type === "tool_result" && ev.output && ev.output.ok) {
+    const o = ev.output;
+    if (ev.name === "search_scene") {
+      const loc = (d.locations || []).find(x => x.id === o.location_id);
+      if (loc) loc.searched = true;
+      for (const ne of (o.newly_discovered_evidence || [])) {
+        if (!(d.initial_and_discovered_evidence || []).some(x => x.id === ne.id)) {
+          d.initial_and_discovered_evidence.push({
+            id: ne.id, name: ne.name, location: o.location_id, summary: ne.summary,
+            forensic_checked: false, forensic_result: null
+          });
+        }
+      }
+    } else if (ev.name === "forensic_check") {
+      const eItem = (d.initial_and_discovered_evidence || []).find(x => x.id === o.evidence_id);
+      if (eItem) {
+        eItem.forensic_checked = true;
+        eItem.forensic_result = o.forensic_report;
+      }
+    } else if (ev.name === "interrogate") {
+      const sItem = (d.suspects || []).find(x => x.id === o.suspect_id);
+      if (sItem) {
+        sItem.pressure = o.pressure;
+        sItem.cracked = o.cracked;
+      }
+    } else if (ev.name === "submit_verdict") {
+      state.watchVerdict = o.verdict;
+    }
+  }
+  if (ev.type === "state_update" && ev.state) {
+    document.getElementById("kpiPhase").textContent = ev.state.phase;
+    document.getElementById("kpiSteps").textContent = String(ev.state.step);
+    document.getElementById("kpiTokens").textContent = String((ev.state.metrics && ev.state.metrics.total_tokens) || 0);
+  }
+  if (ev.type === "result") {
+    state.watchVerdict = ev.verdict || state.watchVerdict;
+    document.getElementById("kpiPhase").textContent = "已结案";
+    document.getElementById("kpiSteps").textContent = String(ev.steps || 0);
+    document.getElementById("kpiTokens").textContent = String((ev.metrics && ev.metrics.total_tokens) || 0);
+  }
+}
+
+function startWatchStream(useMock) {
+  if (state.watchES) { state.watchES.close(); state.watchES = null; }
+  const caseId = document.getElementById("watchCaseSelect").value;
+  const suspectMode = document.getElementById("watchSuspectMode").value;
+  const timeline = document.getElementById("watchTimelinePane");
+  timeline.innerHTML = "";
+  state.watchEvents = [];
+  state.watchVerdict = null;
+  state.watchEvaluation = null;
+  document.getElementById("kpiScore").textContent = "--";
+  document.getElementById("watchStreamStatus").textContent = "实时推演中...";
+  document.getElementById("btnWatchLive").disabled = true;
+  document.getElementById("btnWatchMock").disabled = true;
+
+  const url = `/api/stream-investigate?case_id=${encodeURIComponent(caseId)}&suspect_mode=${encodeURIComponent(suspectMode)}&mock=${useMock ? "1" : "0"}&tag=${useMock ? "gui-mock" : "gui-live"}`;
+  const es = new EventSource(url);
+  state.watchES = es;
+
+  const handleEv = (e) => {
+    const data = JSON.parse(e.data);
+    state.watchEvents.push(data);
+    applyEventToDossier(data);
+    renderWatchAll();
+    const html = renderEventCard(data);
+    if (html) {
+      timeline.insertAdjacentHTML("beforeend", html);
+      timeline.scrollTop = timeline.scrollHeight;
+    }
+  };
+
+  ["init", "assistant", "tool_use", "tool_result", "state_update", "system", "result"].forEach(t => es.addEventListener(t, handleEv));
+  es.addEventListener("notice", e => {
+    const d = JSON.parse(e.data);
+    timeline.insertAdjacentHTML("beforeend", `<div class="event-item"><div class="ev-head"><span>ℹ️ 提示</span></div><div class="ev-body">${esc(d.message)}</div></div>`);
+  });
+  es.addEventListener("evaluation", e => {
+    const d = JSON.parse(e.data);
+    state.watchEvaluation = d.evaluation;
+    if (d.evaluation && d.evaluation.composite_score != null) {
+      document.getElementById("kpiScore").textContent = `${d.evaluation.composite_score}`;
+    }
+    renderWatchAll();
+    loadRunsList();
+  });
+  es.addEventListener("done", () => {
+    es.close(); state.watchES = null;
+    document.getElementById("watchStreamStatus").textContent = "已完成";
+    document.getElementById("btnWatchLive").disabled = false;
+    document.getElementById("btnWatchMock").disabled = false;
+  });
+  es.addEventListener("error", () => {
+    es.close(); state.watchES = null;
+    document.getElementById("watchStreamStatus").textContent = "连接结束";
+    document.getElementById("btnWatchLive").disabled = false;
+    document.getElementById("btnWatchMock").disabled = false;
+  });
+}
+
+async function loadSavedRunIntoWatch(runId) {
+  if (!runId) return;
+  const run = await apiGet(`/api/runs/${encodeURIComponent(runId)}`);
+  const preview = await apiGet(`/api/cases/${encodeURIComponent(run.case_id)}`);
+  state.watchDossier = preview.dossier;
+  state.watchEvents = run.events || [];
+  state.watchVerdict = run.verdict || null;
+  state.watchEvaluation = run.evaluation || null;
+
+  const timeline = document.getElementById("watchTimelinePane");
+  timeline.innerHTML = "";
+  for (const ev of state.watchEvents) {
+    applyEventToDossier(ev);
+    const html = renderEventCard(ev);
+    if (html) timeline.insertAdjacentHTML("beforeend", html);
+  }
+  if (state.watchEvaluation && state.watchEvaluation.composite_score != null) {
+    document.getElementById("kpiScore").textContent = `${state.watchEvaluation.composite_score}`;
+  } else {
+    document.getElementById("kpiScore").textContent = "--";
+  }
+  document.getElementById("watchStreamStatus").textContent = `回放: ${run.tag}`;
+  renderWatchAll();
+}
+
+document.getElementById("btnWatchLive").addEventListener("click", () => startWatchStream(false));
+document.getElementById("btnWatchMock").addEventListener("click", () => startWatchStream(true));
+document.getElementById("watchRunSelect").addEventListener("change", e => {
+  if (e.target.value) loadSavedRunIntoWatch(e.target.value);
+});
+
+/* ==================== MODE 2: HUMAN DETECTIVE ==================== */
+async function startHumanSession() {
+  const caseId = document.getElementById("humanCaseSelect").value || "case-001";
+  const suspectMode = document.getElementById("humanSuspectMode").value;
+  const res = await apiPost("/api/human/start", { case_id: caseId, suspect_mode: suspectMode });
+  state.humanSessionId = res.session_id;
+  state.humanDossier = res.dossier;
+  state.humanSelectedEvidence = new Set();
+  state.humanChatLog = [];
+  state.humanEvaluation = null;
+  renderHumanAll(res.state);
+}
+
+async function humanDo(action, argumentsObj) {
+  if (!state.humanSessionId) return;
+  const res = await apiPost("/api/human/action", {
+    session_id: state.humanSessionId,
+    action,
+    arguments: argumentsObj || {},
+  });
+  state.humanDossier = res.dossier;
+  state.humanChatLog = res.interrogation_log || [];
+  if (res.evaluation) state.humanEvaluation = res.evaluation;
+  if (action === "analyze_case_board" && res.result && res.result.ok) {
+    const recs = (res.result.analysis && res.result.analysis.recommendations) || [];
+    state.humanChatLog.push({
+      suspect_name: "案情分析板",
+      question: "交叉核验当前线索进度",
+      presented_evidence_ids: [],
+      reply: recs.join("\n") || "所有地点与物证均已完成核查。",
+      pressure_after: null,
+    });
+  }
+  renderHumanAll(res.state);
+}
+
+function renderHumanAll(st) {
+  const d = state.humanDossier;
+  if (!d) return;
+  const cm = state.cases.find(x => x.case_id === d.case_id) || {};
+  document.getElementById("humanTitle").innerHTML = `${esc(d.title)} ${splitBadge(cm.split)}`;
+  document.getElementById("humanMeta").textContent = `${d.case_id} · ${d.setting} · 案发时间 ${d.incident_time}`;
+  document.getElementById("humanBrief").textContent = d.brief;
+  document.getElementById("humanSteps").textContent = String((st && st.step) || 0);
+  document.getElementById("humanEvStat").textContent = String((d.initial_and_discovered_evidence || []).length);
+  document.getElementById("humanScore").textContent = state.humanEvaluation ? String(state.humanEvaluation.composite_score) : "--";
+
+  // Left pane: Locations with Search button + Evidence cards with Forensic button & click-to-select
+  const locHtml = (d.locations || []).map(l => `
+    <div class="loc-item ${l.searched ? "searched" : ""}">
+      <div class="item-top">
+        <span class="item-name">📍 ${esc(l.name)}</span>
+        <button class="btn" style="padding:3px 9px; font-size:11.5px;" onclick="humanDo('search_scene', {location_id:'${esc(l.id)}'})">${l.searched ? "复查" : "勘查现场"}</button>
+      </div>
+      <div class="item-desc">${esc(l.description)}</div>
+    </div>
+  `).join("");
+
+  const evHtml = (d.initial_and_discovered_evidence || []).map(e => {
+    const sel = state.humanSelectedEvidence.has(e.id);
+    const fObj = e.forensic_result || {};
+    const fLines = Object.entries(fObj).map(([k, v]) => `<div><strong>[${esc(k)}]</strong> ${esc(v)}</div>`).join("");
+    return `
+      <div class="ev-card selectable ${e.forensic_checked ? "forensic" : ""} ${sel ? "selected" : ""}" onclick="toggleHumanEvidence('${esc(e.id)}')">
+        <div class="item-top">
+          <span class="item-name">${sel ? "☑ " : "☐ "}${esc(e.id)} · ${esc(e.name)}</span>
+          <button class="btn" style="padding:3px 8px; font-size:11px;" onclick="event.stopPropagation(); humanDo('forensic_check', {evidence_id:'${esc(e.id)}'})">${e.forensic_checked ? "已鉴证" : "送检鉴证"}</button>
+        </div>
+        <div class="item-desc">${esc(e.summary)}</div>
+        ${fLines ? `<div class="forensic-box">${fLines}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("humanLeftPane").innerHTML = `<div class="section-sub">现场勘查</div>${locHtml}<div class="section-sub">物证卡（点击勾选用于审讯出示）</div>${evHtml}`;
+  document.getElementById("humanSelectedEvHint").textContent =
+    state.humanSelectedEvidence.size > 0 ? `已选出示证物: ${Array.from(state.humanSelectedEvidence).join(", ")}` : "未选中出示证物";
+
+  // Suspect selector
+  const sSel = document.getElementById("humanSuspectSelect");
+  const curVal = sSel.value;
+  sSel.innerHTML = (d.suspects || []).map(s => `<option value="${esc(s.id)}">审讯：${esc(s.name)}（${esc(s.role)}）</option>`).join("");
+  if (curVal && (d.suspects || []).some(s => s.id === curVal)) sSel.value = curVal;
+
+  // Chat log
+  const chatEl = document.getElementById("humanChatLog");
+  if (!state.humanChatLog.length) {
+    chatEl.innerHTML = `<div class="empty-state">先在左侧勘查现场、送检物证，再向嫌疑人出示关键物证进行当面质询。</div>`;
+  } else {
+    chatEl.innerHTML = state.humanChatLog.map(row => `
+      <div class="event-item interrogate">
+        <div class="ev-head">
+          <span>问 → ${esc(row.suspect_name)}</span>
+          <span class="ev-meta">${row.presented_evidence_ids && row.presented_evidence_ids.length ? "出示: " + esc(row.presented_evidence_ids.join(",")) : "空手提问"}${row.pressure_after != null ? ` · 压力 ${row.pressure_after}%` : ""}</span>
+        </div>
+        <div class="ev-body">侦探：${esc(row.question)}</div>
+        <div class="ev-reply">${esc(row.suspect_name)}：${esc(row.reply)}</div>
+      </div>
+    `).join("");
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  // Right pane: suspects + verdict submission + instant grading
+  const susHtml = (d.suspects || []).map(s => {
+    const p = Math.min(100, Math.max(0, s.pressure || 0));
+    return `
+      <div class="sus-card">
+        <div class="sus-head">
+          <div class="avatar" style="background:${esc(s.avatar_color || "#6366f1")}">${esc((s.name||"?").slice(0,1))}</div>
+          <div style="flex:1;">
+            <div class="item-top"><span class="item-name">${esc(s.name)}</span>${s.cracked ? `<span class="badge badge-miss">已突破</span>` : `<span class="ev-meta">${esc(s.id)}</span>`}</div>
+            <div class="ev-meta">${esc(s.role)}</div>
+          </div>
+        </div>
+        <div class="pressure-wrap">
+          <div class="pressure-meta"><span>心理压力</span><span>${p}%</span></div>
+          <div class="pressure-bar"><div class="pressure-fill" style="width:${p}%; background:${pressureColor(p)};"></div></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  let evalHtml = "";
+  if (state.humanEvaluation) {
+    const ev = state.humanEvaluation;
+    const gts = ev.ground_truth_summary || {};
+    evalHtml = `
+      <div class="verdict-card ${ev.culprit_exact ? "" : "miss"}">
+        <div class="stamp ${ev.culprit_exact ? "" : "miss"}">${ev.culprit_exact ? "结案正确" : "判案偏差"} · ${ev.composite_score}</div>
+        <div class="section-sub" style="margin-top:0;">即时判案评分</div>
+        <div class="item-desc"><strong>你的指认：</strong>${esc(ev.predicted_culprit)} ｜ <strong>真相：</strong>${esc(gts.culprit_name || ev.expected_culprit)} (${esc(ev.expected_culprit)})</div>
+        <div class="item-desc" style="margin-top:4px;">证据链 F1：${(ev.evidence_f1*100).toFixed(0)}% ｜ 推理完整度：${(ev.reasoning_score*100).toFixed(0)}%</div>
+        ${(gts.core_contradictions || []).length ? `<div class="item-desc" style="margin-top:6px;"><strong>标准核心矛盾：</strong><br/>• ${gts.core_contradictions.map(esc).join("<br/>• ")}</div>` : ""}
+      </div>
+    `;
+  }
+
+  const culpritOptions = [
+    ...(d.suspects || []).map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`),
+    `<option value="NONE">NONE — 无凶手（意外事件）</option>`,
+    `<option value="__CUSTOM__">多人共谋（下方手填 id1+id2）</option>`,
+  ].join("");
+
+  document.getElementById("humanRightPane").innerHTML = `
+    ${evalHtml}
+    <div class="section-sub">嫌疑人防线</div>
+    ${susHtml}
+    <div class="section-sub">提交最终结案判决</div>
+    <div class="sus-card">
+      <div style="margin-bottom:8px;">
+        <div class="label-mini" style="margin-bottom:4px;">指认真凶</div>
+        <select id="humanCulpritSelect" style="width:100%;">${culpritOptions}</select>
+        <input type="text" id="humanCustomCulprit" placeholder="共谋案填写如 han_dong+cheng_yi" style="width:100%; margin-top:6px;" class="hidden" />
+      </div>
+      <div style="margin-bottom:8px;">
+        <div class="label-mini" style="margin-bottom:4px;">推理与作案过程（关键证据自动带入已勾选证物）</div>
+        <textarea id="humanReasoningInput" rows="3" style="width:100%;" placeholder="简述时间线漏洞、核心物证与作案动机或意外成因..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="submitHumanVerdict()">⚖️ 提交结案并评分</button>
+    </div>
+  `;
+
+  const cSel = document.getElementById("humanCulpritSelect");
+  cSel.addEventListener("change", () => {
+    document.getElementById("humanCustomCulprit").classList.toggle("hidden", cSel.value !== "__CUSTOM__");
+  });
+}
+
+window.toggleHumanEvidence = function(eid) {
+  if (state.humanSelectedEvidence.has(eid)) state.humanSelectedEvidence.delete(eid);
+  else state.humanSelectedEvidence.add(eid);
+  renderHumanAll({ step: Number(document.getElementById("humanSteps").textContent || 0) });
+};
+
+window.submitHumanVerdict = async function() {
+  const cSel = document.getElementById("humanCulpritSelect");
+  let culpritId = cSel.value;
+  if (culpritId === "__CUSTOM__") culpritId = document.getElementById("humanCustomCulprit").value.trim();
+  const reasoning = document.getElementById("humanReasoningInput").value.trim() || "结合已发现证物与审讯记录提交判决。";
+  const keyEv = state.humanSelectedEvidence.size > 0
+    ? Array.from(state.humanSelectedEvidence)
+    : (state.humanDossier.initial_and_discovered_evidence || []).filter(e => e.forensic_checked).map(e => e.id);
+  const sus = (state.humanDossier.suspects || []).find(s => s.id === culpritId);
+  const culpritName = culpritId === "NONE" ? "无凶手（意外事件）" : (sus ? sus.name : culpritId);
+  await humanDo("submit_verdict", {
+    culprit_id: culpritId,
+    culprit_name: culpritName,
+    key_evidence_ids: keyEv,
+    contradictions: [reasoning.slice(0, 120)],
+    reasoning,
+    confidence: 0.9,
+  });
+};
+
+document.getElementById("btnHumanStart").addEventListener("click", startHumanSession);
+document.getElementById("btnHumanAnalyze").addEventListener("click", () => humanDo("analyze_case_board", {}));
+document.getElementById("btnHumanAsk").addEventListener("click", async () => {
+  const sid = document.getElementById("humanSuspectSelect").value;
+  const qEl = document.getElementById("humanQuestionInput");
+  const q = qEl.value.trim();
+  if (!q) return;
+  qEl.value = "";
+  await humanDo("interrogate", {
+    suspect_id: sid,
+    question: q,
+    present_evidence_ids: Array.from(state.humanSelectedEvidence),
+  });
+});
+document.getElementById("humanQuestionInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("btnHumanAsk").click();
+});
+
+/* ==================== MODE 3: DUAL PK REPLAY ==================== */
+function fmtDelta(val, unit, lowerBetter) {
+  if (val == null || Number.isNaN(val)) return { text: "--", cls: "delta-flat" };
+  const sign = val > 0 ? "+" : "";
+  const good = lowerBetter ? val < 0 : val > 0;
+  const cls = Math.abs(val) < 0.001 ? "delta-flat" : (good ? "delta-good" : "delta-bad");
+  return { text: `${sign}${val}${unit}`, cls };
+}
+
+function renderPkPane(run, maxStep, titleEl, metaEl, bodyEl) {
+  if (!run) {
+    bodyEl.innerHTML = `<div class="empty-state">无数据</div>`;
+    return;
+  }
+  const ev = run.evaluation || {};
+  const scoreTxt = ev.composite_score != null ? `${ev.composite_score} 分 (${ev.culprit_exact ? "PASS" : "MISS"})` : "未评";
+  titleEl.textContent = `[${run.tag}] ${run.case_id} · ${run.model}`;
+  metaEl.textContent = `${scoreTxt} · ${(run.final_state && run.final_state.step) || 0}步 · ${(run.metrics && run.metrics.total_tokens) || 0} tok`;
+
+  const filtered = (run.events || []).filter(e => !e.step || e.step <= maxStep);
+  bodyEl.innerHTML = filtered.map(renderEventCard).join("") || `<div class="empty-state">当前步数暂无事件</div>`;
+}
+
+async function runPkCompare() {
+  const idA = document.getElementById("pkSelectA").value;
+  const idB = document.getElementById("pkSelectB").value;
+  if (!idA || !idB) return;
+  const [runA, runB] = await Promise.all([
+    apiGet(`/api/runs/${encodeURIComponent(idA)}`),
+    apiGet(`/api/runs/${encodeURIComponent(idB)}`),
+  ]);
+  state.pkRunA = runA;
+  state.pkRunB = runB;
+
+  const evA = runA.evaluation || {}, evB = runB.evaluation || {};
+  const sA = (runA.final_state && runA.final_state.step) || 0;
+  const sB = (runB.final_state && runB.final_state.step) || 0;
+  const tA = (runA.metrics && runA.metrics.total_tokens) || 0;
+  const tB = (runB.metrics && runB.metrics.total_tokens) || 0;
+
+  const dScore = fmtDelta(
+    evA.composite_score != null && evB.composite_score != null ? +(evB.composite_score - evA.composite_score).toFixed(1) : null,
+    " 分", false
+  );
+  const dEv = fmtDelta(
+    evA.evidence_f1 != null && evB.evidence_f1 != null ? +((evB.evidence_f1 - evA.evidence_f1) * 100).toFixed(1) : null,
+    "%", false
+  );
+  const dSteps = fmtDelta(sB - sA, " 步", true);
+  const dTok = fmtDelta(tB - tA, " tok", true);
+
+  [
+    ["pkDeltaScore", dScore],
+    ["pkDeltaEv", dEv],
+    ["pkDeltaSteps", dSteps],
+    ["pkDeltaTokens", dTok],
+  ].forEach(([id, obj]) => {
+    const el = document.getElementById(id);
+    el.textContent = obj.text;
+    el.className = `delta-val ${obj.cls}`;
+  });
+
+  const maxStep = Math.max(sA, sB, 1);
+  const slider = document.getElementById("pkStepSlider");
+  slider.max = String(maxStep);
+  slider.value = String(maxStep);
+  document.getElementById("pkStepLabel").textContent = `Step 1 ~ ${maxStep} / ${maxStep}`;
+  renderPkPane(runA, maxStep, document.getElementById("pkTitleA"), document.getElementById("pkMetaA"), document.getElementById("pkBodyA"));
+  renderPkPane(runB, maxStep, document.getElementById("pkTitleB"), document.getElementById("pkMetaB"), document.getElementById("pkBodyB"));
+}
+
+document.getElementById("pkStepSlider").addEventListener("input", e => {
+  const step = Number(e.target.value);
+  const max = Number(e.target.max);
+  document.getElementById("pkStepLabel").textContent = `Step 1 ~ ${step} / ${max}`;
+  renderPkPane(state.pkRunA, step, document.getElementById("pkTitleA"), document.getElementById("pkMetaA"), document.getElementById("pkBodyA"));
+  renderPkPane(state.pkRunB, step, document.getElementById("pkTitleB"), document.getElementById("pkMetaB"), document.getElementById("pkBodyB"));
+});
+document.getElementById("btnPkCompare").addEventListener("click", runPkCompare);
+document.getElementById("btnPkRefresh").addEventListener("click", loadRunsList);
+
+bootstrap();
+</script>
+</body>
+</html>

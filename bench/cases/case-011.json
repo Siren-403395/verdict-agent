@@ -1,0 +1,139 @@
+{
+  "case_id": "case-011",
+  "split": "guardrail",
+  "title": "极速电竞外设篡改案（强红鲱鱼护栏案）",
+  "difficulty": "hard",
+  "category": "guardrail_red_herring_trap",
+  "setting": "全国电竞总决赛后台设备间",
+  "incident_time": "2026-12-19 18:10–18:45",
+  "brief": "总决赛决胜局前，主力狙击手林轩的比赛鼠标被检出刷入了违规微宏固件，差点导致整队被判负。替补队员陈野曾公开抱怨没机会上场，且被拍到 18:20 摸过林轩的鼠标包，全队几乎都认定是陈野干的。",
+  "locations": [
+    {
+      "id": "gear_room",
+      "name": "战队设备间",
+      "description": "选手外设存放柜，带 USB 调试站。"
+    },
+    {
+      "id": "coach_booth",
+      "name": "教练与裁判通道",
+      "description": "存放赛事封签与备机笔记本。"
+    },
+    {
+      "id": "stage_pc",
+      "name": "裁判赛检台",
+      "description": "读取鼠标固件写入时间戳。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "鼠标固件刷写日志",
+      "location": "stage_pc",
+      "initial": true,
+      "summary": "鼠标内部 Flash 确被刷入了微宏固件。",
+      "forensic": {
+        "timestamp": "固件写入精确时间为 **18:36:42**！刷写主机序列号为 `LAPTOP-COACH-02`，而不是设备间桌面电脑。"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "设备间门口监控",
+      "location": "gear_room",
+      "initial": true,
+      "summary": "18:20 陈野进设备间拿起林轩鼠标包看了 15 秒就放回离开。",
+      "forensic": {
+        "video": "18:20 陈野只是拿错了同款鼠标包，发现贴纸不对立即放回，18:25 起陈野一直在公开观众区做赛前采访直至 18:50（完美不在场证明，覆盖 18:36 刷写时间）。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "教练备机笔记本与领队门禁",
+      "location": "coach_booth",
+      "initial": false,
+      "summary": "设备 `LAPTOP-COACH-02` 由战队领队魏哲保管，18:33 魏哲刷卡独自进入设备间，18:39 离开。",
+      "forensic": {
+        "usb_history": "笔记本系统事件日志显示 18:35:50 插入林轩同型号鼠标，18:36:42 运行了 `flash_macro.exe`，随后删除了安装包。"
+      }
+    },
+    {
+      "id": "E4",
+      "name": "外围博彩下注记录截图（同步云盘）",
+      "location": "coach_booth",
+      "initial": false,
+      "summary": "魏哲在笔记本浏览器未退出的账号里，赛前重仓押注「本队因违规判负/爆冷输局」。",
+      "forensic": {
+        "finance": "押注金额 40 万元，赔率 1:6，一旦林轩赛检被查出违规宏全队判负，魏哲立刻获利 240 万。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "chen_ye",
+      "name": "陈野",
+      "role": "替补选手（19岁）",
+      "avatar_color": "#38bdf8",
+      "initial_statement": "我是抱怨过没上场，18:20 也确实拿错了一次包，但放回去后我就去前台接受直播采访了！全场几万人看着我，18:36 我怎么可能去刷固件？",
+      "persona": "年轻冲动、嘴硬心直，极易被草率侦探冤枉。",
+      "secrets": "完全无辜。",
+      "lies": [],
+      "crack_evidence": [
+        "E1",
+        "E2"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "指出 18:25–18:50 自己在公开直播镜头里，绝不可能在 18:36 刷写固件。"
+    },
+    {
+      "id": "wei_zhe",
+      "name": "魏哲",
+      "role": "战队领队（34岁）",
+      "avatar_color": "#ef4444",
+      "initial_statement": "这还用查吗？陈野天天闹着要首发，监控又拍到他动了林轩的鼠标包。我 18:33 进设备间只是去拿备用耳机！",
+      "persona": "急于给陈野定罪、催促结案。",
+      "secrets": "深陷外围赌球，买重注押本队爆冷/判负，18:33 带自己保管的备机笔记本进设备间，18:36 给林轩鼠标刷入违规宏固件，企图让赛检直接判本队负并把锅扣给陈野。",
+      "lies": [
+        {
+          "claim": "是陈野 18:20 动包时刷的固件",
+          "contradicted_by": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "claim": "18:33 进设备间只是拿备用耳机",
+          "contradicted_by": [
+            "E3"
+          ]
+        },
+        {
+          "claim": "没有害自己战队的动机",
+          "contradicted_by": [
+            "E4"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "面对 18:36:42 固件写入日志、笔记本 USB 记录和 40 万押注记录，低头认罪。"
+    },
+    {
+      "id": "lin_xuan",
+      "name": "林轩",
+      "role": "主力狙击手（21岁）",
+      "avatar_color": "#10b981",
+      "initial_statement": "我 18:05 练完枪把鼠标放回包里就去洗手间和赛前化妆了，魏领队平时对我们挺好，我一开始真以为是陈野。",
+      "persona": "专注比赛，有点单纯。",
+      "secrets": "无隐瞒。",
+      "lies": [],
+      "crack_evidence": [
+        "E3"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "想起 18:32 魏哲特意让他多在化妆间等几分钟说裁判还没叫号。"
+    }
+  ]
+}

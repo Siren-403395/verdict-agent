@@ -1,0 +1,147 @@
+{
+  "case_id": "case-004",
+  "split": "train",
+  "title": "画廊名画掉包案",
+  "difficulty": "standard",
+  "category": "physical_substitution",
+  "setting": "澄江当代艺术馆 B 厅",
+  "incident_time": "2026-10-25 17:30–18:45",
+  "brief": "画展闭馆清点时，策展人发现主打油画《秋潮》变成了高仿印刷品。真迹重 6.8 公斤且画框装有重力传感器，系统全程未报摘画告警。",
+  "locations": [
+    {
+      "id": "hall_b",
+      "name": "B 展厅画墙",
+      "description": "画作仍挂在原位，重力报警灯常绿。"
+    },
+    {
+      "id": "storage",
+      "name": "恒温库房与装裱间",
+      "description": "堆放画框、配重铅条、包装纸箱。"
+    },
+    {
+      "id": "loading_dock",
+      "name": "货运卸货口",
+      "description": "18:00–18:30 有一辆画廊合作物流车运走空展板。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "画框重力传感器后台曲线",
+      "location": "hall_b",
+      "initial": true,
+      "summary": "传感器全程稳定在 6.8kg，未出现归零报警。",
+      "forensic": {
+        "sensor": "细看采样日志：17:48 出现过持续 1.8 秒的 7.4kg 瞬时尖峰随后回落到 6.8kg——说明有人先在挂钩上叠加配重再取下原画（传感器仅对 <5kg 报警，对超重不报警）。"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "假画背面装裱结构",
+      "location": "hall_b",
+      "initial": true,
+      "summary": "假画尺寸与真迹一致，摸起来沉甸甸的。",
+      "forensic": {
+        "material": "假画内框夹层塞了 4 根特制铅条把重量精准配到 6.8kg；封边热熔胶尚未完全硬化，制作时间不超过 3 小时。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "装裱间热熔胶枪与铅条碎屑",
+      "location": "storage",
+      "initial": false,
+      "summary": "一把温热的工业热熔胶枪旁有刚切下的铅条边角料和一把美工刀。",
+      "forensic": {
+        "trace": "美工刀柄指纹属于修复师沈哲；装裱间电子秤记录 17:20 曾反复称量「6.80kg」。"
+      }
+    },
+    {
+      "id": "E4",
+      "name": "货运口空展板包装箱",
+      "location": "loading_dock",
+      "initial": false,
+      "summary": "司机老孙 18:15 运走 3 块泡沫展板，运单由沈哲签字放行。",
+      "forensic": {
+        "weight": "货运口地磅记录显示该批「空展板」比入馆时重了 6.6kg，刚好等于剥离外框的真迹画布加木内框重量；且收货地址是沈哲租用的城郊画室。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "shen_zhe",
+      "name": "沈哲",
+      "role": "驻馆油画修复师（34岁）",
+      "avatar_color": "#8b5cf6",
+      "initial_statement": "闭馆前我一直在库房整理清漆，B 厅重力报警器都没响，真迹肯定是在运输进馆前就早被掉包了！",
+      "persona": "博学斯文，用「入馆前就被掉包」的逻辑转移视线，极力避免讨论闭馆前两小时。",
+      "secrets": "利用自己熟悉重力传感器只报低重不报超重的漏洞，17:20 在装裱间给高仿画塞铅条配重到 6.8kg，17:48 趁展厅换班先挂假画叠重再摘真迹，把真迹夹在空展板箱里签字让不明真相的司机运往自己城郊画室。",
+      "lies": [
+        {
+          "claim": "重力传感器没报警，不可能在馆内掉包",
+          "contradicted_by": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "claim": "真迹早就不是真的，假画不是今天做的",
+          "contradicted_by": [
+            "E2",
+            "E3"
+          ]
+        },
+        {
+          "claim": "货运车只运了空展板，跟我无关",
+          "contradicted_by": [
+            "E4"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "面对 17:48 7.4kg 超重尖峰、未硬化的热熔胶、电子秤 6.80kg 记录和地磅多出的 6.6kg 货物，彻底认罪。"
+    },
+    {
+      "id": "tang_wei",
+      "name": "唐薇",
+      "role": "策展人（32岁）",
+      "avatar_color": "#ec4899",
+      "initial_statement": "这幅画是我花半年谈下来的借展品，17:00 VIP 导览时我亲眼用紫外灯照过落款荧光标记，那时绝对是真迹！",
+      "persona": "焦虑崩溃，怕职业生涯毁掉。",
+      "secrets": "17:45–17:55 擅自去楼下咖啡厅见前男友，导致 B 厅出现了 10 分钟无人看管空窗。",
+      "lies": [
+        {
+          "claim": "17:30 到 18:00 我一直在 B 厅盯场",
+          "contradicted_by": [
+            "E1"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "承认 17:45 离岗 10 分钟喝咖啡，回来时正好看见沈哲推着装裱车从 B 厅侧门出来。"
+    },
+    {
+      "id": "sun_bo",
+      "name": "孙波",
+      "role": "合作物流司机（45岁）",
+      "avatar_color": "#64748b",
+      "initial_statement": "我按沈老师签的放行单拉了三块空展板去城郊仓库，上车时是觉得中间那箱挺沉，沈老师说是木框架。",
+      "persona": "老实巴交，一问就全倒出来。",
+      "secrets": "根本不知道箱子里藏了真迹。",
+      "lies": [],
+      "crack_evidence": [
+        "E4"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "拿出手机里的签收地址，证实收货仓库联系人正是沈哲本人。"
+    }
+  ]
+}

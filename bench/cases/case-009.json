@@ -1,0 +1,132 @@
+{
+  "case_id": "case-009",
+  "split": "test",
+  "title": "拍卖行天价青瓷碎裂案",
+  "difficulty": "standard",
+  "category": "insurance_fraud_insider",
+  "setting": "恒信拍卖行预展密室",
+  "incident_time": "2026-12-16 15:10–15:30",
+  "brief": "估值 600 万的宋代青瓷瓶在预展密室内摔成碎片，已投保 800 万高额损坏险。委托人杜明哲痛哭流涕指控实习生小莫碰倒了展台，但碎片形态与展台受力痕迹异常。",
+  "locations": [
+    {
+      "id": "preview_room",
+      "name": "VIP 预展密室",
+      "description": "瓷瓶碎片散落在绒布地毯上，木展台倾倒。"
+    },
+    {
+      "id": "appraisal_desk",
+      "name": "鉴定台与保险档案柜",
+      "description": "存放鉴定书和保单。"
+    },
+    {
+      "id": "restroom_bin",
+      "name": "贵宾洗手间",
+      "description": "距离预展密室 5 米。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "青瓷碎片断面",
+      "location": "preview_room",
+      "initial": true,
+      "summary": "数十块青瓷碎片，看似因摔落碎裂。",
+      "forensic": {
+        "material": "热释光快检显示这只碎掉的瓷瓶胎釉年代为**近五年现代仿品**！且瓶底有一处用硬物预先敲裂的旧粘合线，轻碰即碎。"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "保单与鉴定补充记录",
+      "location": "appraisal_desk",
+      "initial": true,
+      "summary": "委托人杜明哲 5 天前突击把保额从 300 万提高到 800 万，并指定「仅赔付全损」。",
+      "forensic": {
+        "finance": "杜明哲名下地产公司本月面临 750 万到期债务，且其 3 个月前已把真正的高仿旧账单销毁。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "展台底部松动的调平螺丝",
+      "location": "preview_room",
+      "initial": false,
+      "summary": "木展台左前脚的调节螺母被故意旋出 1.5 厘米，只要有人走近轻微震动就会倾倒。",
+      "forensic": {
+        "fingerprint": "螺母表面检出杜明哲右手食指和中指指纹，且展台内侧粘有一根用于暗中拉倒的透明鱼线残段。"
+      }
+    },
+    {
+      "id": "E4",
+      "name": "洗手间垃圾桶里的鱼线轴",
+      "location": "restroom_bin",
+      "initial": false,
+      "summary": "一卷刚剪断的透明鱼线与杜明哲手帕包在一起丢在废纸篓里。",
+      "forensic": {
+        "match": "鱼线断口与展台内侧残段物理吻合。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "du_mingzhe",
+      "name": "杜明哲",
+      "role": "拍品委托人（51岁）",
+      "avatar_color": "#e11d48",
+      "initial_statement": "我这传家宝宋瓷就这么被你们实习生撞碎了！你们拍卖行和保险公司必须全额赔我 800 万！",
+      "persona": "情绪激昂、盛气凌人，靠大声索赔施加压力。",
+      "secrets": "公司资金链断裂，拿现代仿品冒充真迹并突击加保 800 万全损险，趁预展拧松展台螺丝并绑鱼线，等实习生经过时暗中拉倒制造「意外撞碎」骗保。",
+      "lies": [
+        {
+          "claim": "摔碎的是货真价实的宋代传家宝",
+          "contradicted_by": [
+            "E1"
+          ]
+        },
+        {
+          "claim": "是实习生莽撞撞倒了牢固的展台",
+          "contradicted_by": [
+            "E3",
+            "E4"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "面对现代仿品检测报告、展台螺丝指纹和吻合的鱼线断口，脸色煞白承认自导自演骗取 800 万保费。"
+    },
+    {
+      "id": "mo_ran",
+      "name": "莫然",
+      "role": "拍卖行实习生（22岁）",
+      "avatar_color": "#38bdf8",
+      "initial_statement": "我端茶走过时离展台至少还有半米，根本没碰到它，它自己突然往我这边一歪就倒了！",
+      "persona": "委屈吓坏了，急切想自证清白。",
+      "secrets": "无隐瞒。",
+      "lies": [],
+      "crack_evidence": [
+        "E3"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "回忆起展台倒下前 2 秒杜明哲正站在门边把手背在身后拉了一下。"
+    },
+    {
+      "id": "lin_yuan",
+      "name": "林渊",
+      "role": "初审鉴定师（47岁）",
+      "avatar_color": "#64748b",
+      "initial_statement": "当初杜总只让隔着防尘罩做目测初估，催着签预展协议，我还觉得他太急着提高保额了。",
+      "persona": "懊恼自责，怕承担初审疏忽责任。",
+      "secrets": "碍于杜明哲是大客户没坚持做热释光复检。",
+      "lies": [],
+      "crack_evidence": [
+        "E2"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "证实杜明哲极力阻挠二次科技检测，且坚持把保额加到 800 万全损赔付。"
+    }
+  ]
+}

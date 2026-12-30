@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerdictAgentApplicationInput",
+  "description": "Fornax Eval Runtime task input schema for verdict-agent run --output-format stream-json",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "案件 ID，例如 case-001"
+    },
+    "case": {
+      "type": "object",
+      "description": "完整内联脱敏案件对象（不含 ground_truth），供无外部文件依赖的评测沙箱直接注入",
+      "properties": {
+        "case_id": { "type": "string" },
+        "title": { "type": "string" },
+        "setting": { "type": "string" },
+        "incident_time": { "type": "string" },
+        "brief": { "type": "string" },
+        "locations": { "type": "array" },
+        "evidence": { "type": "array" },
+        "suspects": { "type": "array" }
+      },
+      "required": ["case_id", "title", "brief", "locations", "evidence", "suspects"]
+    },
+    "prompt": {
+      "type": "string",
+      "description": "可选补充任务指令"
+    },
+    "suspect_mode": {
+      "type": "string",
+      "enum": ["sim", "llm"],
+      "default": "sim",
+      "description": "嫌疑人驱动模式：sim 用于可复现 RSI 评测，llm 用于开放角色扮演"
+    }
+  },
+  "anyOf": [
+    { "required": ["case_id"] },
+    { "required": ["case"] }
+  ]
+}

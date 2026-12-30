@@ -1,0 +1,146 @@
+{
+  "case_id": "case-008",
+  "split": "test",
+  "title": "生物温室罕见兰花失窃案",
+  "difficulty": "hard",
+  "category": "two_person_collusion",
+  "setting": "青岚植物研究所 3 号恒温玻璃房",
+  "incident_time": "2026-11-14 04:15–04:45",
+  "brief": "清晨 05:00，研究所培育八年的孤本兰花「翡翠冠」连盆消失。玻璃房需双人生物识别（主管指纹 + 值班员虹膜）同时在 30 秒内验证才能开门，系统记录 04:26 门曾被「正常」开启。",
+  "locations": [
+    {
+      "id": "greenhouse",
+      "name": "3 号恒温玻璃房",
+      "description": "花架空着，地面留有一滩喷淋水渍。"
+    },
+    {
+      "id": "control_hub",
+      "name": "门禁与环境监控室",
+      "description": "保存双人验证日志和湿度喷雾记录。"
+    },
+    {
+      "id": "dorm_gate",
+      "name": "园区北门保安亭",
+      "description": "通往外部公路的唯一通道。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "双人生物识别门禁日志",
+      "location": "control_hub",
+      "initial": true,
+      "summary": "04:26:10 温室主管韩冬指纹通过；04:26:24 值班员程毅虹膜通过；04:29 门关闭。",
+      "forensic": {
+        "biometric": "指纹模组活体检测正常，虹膜验证正常，均非伪造硅胶膜——说明韩冬和程毅**本人都在 04:26 同时到场开门**！"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "自动喷雾与遮蔽日志",
+      "location": "control_hub",
+      "initial": false,
+      "summary": "04:25 玻璃房雾化加湿器被手动调至最大（能见度降至 1 米），遮挡了室内监控。",
+      "forensic": {
+        "operator": "手动开启雾化的是中控台本地操作，登录账号正是夜班值班员程毅。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "北门快递冷链箱登记",
+      "location": "dorm_gate",
+      "initial": false,
+      "summary": "04:40 一辆自称取「土壤样本」的面包车开出北门，放行单签字人为韩冬。",
+      "forensic": {
+        "payment": "冷链箱内置温控器绑定手机号归属外地花卉黑市买家；且 04:10 韩冬与程毅各自银行卡均收到同一境外账户转入的 12 万定金。"
+      }
+    },
+    {
+      "id": "E4",
+      "name": "博士后叶青的夜间实验记录",
+      "location": "greenhouse",
+      "initial": true,
+      "summary": "叶青昨晚 23:30 在 3 号房采过叶片样本，曾因发表论文顺序与韩冬争吵。",
+      "forensic": {
+        "alibi": "宿舍楼门禁与校园网日志显示叶青 00:10 回宿舍后直到 07:30 未外出，排除叶青嫌疑。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "han_dong",
+      "name": "韩冬",
+      "role": "温室主管（42岁）",
+      "avatar_color": "#f59e0b",
+      "initial_statement": "凌晨四点我在宿舍睡觉呢！肯定是有人盗用了我的指纹膜，叶青昨晚最后去过温室，而且一直记恨我。",
+      "persona": "先发制人指责叶青和「指纹膜伪造」，试图单推给外贼。",
+      "secrets": "与值班员程毅合谋盗卖孤本兰花：04:25 程毅开最大雾化遮监控，04:26 两人共同通过活体双人验证抱走花盆，韩冬签放行单送出北门，两人平分黑市款。",
+      "lies": [
+        {
+          "claim": "有人用假指纹膜冒充我开门",
+          "contradicted_by": [
+            "E1"
+          ]
+        },
+        {
+          "claim": "凌晨四点一直在宿舍没出过门",
+          "contradicted_by": [
+            "E1",
+            "E3"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E3"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "面对活体生物认证、北门亲笔放行单和 12 万定金流水，承认与程毅合谋盗卖兰花。"
+    },
+    {
+      "id": "cheng_yi",
+      "name": "程毅",
+      "role": "夜班值班员（29岁）",
+      "avatar_color": "#a855f7",
+      "initial_statement": "04:20 我打了个盹，醒来发现监控全起雾了，系统自己跳故障报警，我根本没去过 3 号玻璃房！",
+      "persona": "装糊涂推说系统故障和打瞌睡。",
+      "secrets": "与韩冬合谋，亲手调大雾化并在 04:26 刷虹膜开门。",
+      "lies": [
+        {
+          "claim": "加湿器是系统故障自动起雾",
+          "contradicted_by": [
+            "E2"
+          ]
+        },
+        {
+          "claim": "没刷过虹膜进 3 号房",
+          "contradicted_by": [
+            "E1"
+          ]
+        }
+      ],
+      "crack_evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "crack_min_hits": 2,
+      "confession_hint": "看到中控台手动开雾记录、活体虹膜日志与同源 12 万转账后当场招供，供出韩冬是主谋、自己是共犯。"
+    },
+    {
+      "id": "ye_qing",
+      "name": "叶青",
+      "role": "博士后研究员（30岁）",
+      "avatar_color": "#22c55e",
+      "initial_statement": "我是和韩主管吵过论文署名，但偷孤本花对我毫无意义，我 00:10 就回宿舍睡觉了，宿舍门禁可查。",
+      "persona": "坦荡直接，明显是红鲱鱼。",
+      "secrets": "无作案行为。",
+      "lies": [],
+      "crack_evidence": [
+        "E4"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "提醒侦探玻璃房必须活体指纹+虹膜同时验证，单人绝不可能得手，一定是内部两人串通。"
+    }
+  ]
+}

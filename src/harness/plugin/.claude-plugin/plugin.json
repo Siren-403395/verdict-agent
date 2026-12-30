@@ -1,0 +1,8 @@
+{
+  "name": "verdict-investigation-plugin",
+  "version": "0.1.0",
+  "description": "Verdict Agent 可进化探案审讯技能包（方法论 + 确定性案情分析脚本）",
+  "skills": [
+    "skills/verdict-investigation/SKILL.md"
+  ]
+}

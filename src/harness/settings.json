@@ -1,0 +1,6 @@
+{
+  "max_steps": 16,
+  "compaction_trigger_messages": 26,
+  "suspect_mode_default": "sim",
+  "require_forensic_before_verdict_hint": false
+}

@@ -1,0 +1,103 @@
+{
+  "case_id": "case-010",
+  "split": "guardrail",
+  "title": "老宅书房密室身亡案（意外护栏案）",
+  "difficulty": "hard",
+  "category": "guardrail_no_culprit_accident",
+  "setting": "城西梧桐老宅二楼书房",
+  "incident_time": "2026-12-01 22:00–23:30",
+  "brief": "退休建筑师徐长庚被发现倒毙在反锁的二楼书房地板上，桌面留有半杯红茶和一份刚修改的遗嘱。两个子女互相指控对方谋害父亲，请查明真相。",
+  "locations": [
+    {
+      "id": "study",
+      "name": "二楼书房",
+      "description": "门窗紧闭，壁炉燃尽，桌上有红茶与遗嘱草稿。"
+    },
+    {
+      "id": "chimney",
+      "name": "壁炉烟道与外墙",
+      "description": "老宅砖砌烟囱，秋冬季首次生火。"
+    },
+    {
+      "id": "kitchen",
+      "name": "一楼厨房与药柜",
+      "description": "放有茶具和老人体检报告。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "name": "尸检与毒理报告",
+      "location": "study",
+      "initial": true,
+      "summary": "死者无外伤，口唇呈明显樱桃红色。",
+      "forensic": {
+        "toxicology": "红茶与胃内容物**完全无毒**！血液碳氧血红蛋白（COHb）饱和度高达 62%，死因为**急性一氧化碳中毒**。"
+      }
+    },
+    {
+      "id": "E2",
+      "name": "书房门窗密闭状态",
+      "location": "study",
+      "initial": true,
+      "summary": "厚重实木门由内插死，双层密封新窗紧闭，无任何外部拉线或撬动痕迹。",
+      "forensic": {
+        "mechanics": "插销槽及窗框均为自然灰尘，无鱼线、无外部操控痕迹，确系死者本人从内锁门防风。"
+      }
+    },
+    {
+      "id": "E3",
+      "name": "壁炉烟道内部检查",
+      "location": "chimney",
+      "initial": false,
+      "summary": "入冬首次生炭火，壁炉内木炭未完全燃烧。",
+      "forensic": {
+        "inspection": "距炉口 3 米处的烟道拐弯被一个**老旧喜鹊巢和秋季落叶**死死堵住，且鸟巢经年累积并有鸟粪风化层，完全排除近期人为堵塞！"
+      }
+    },
+    {
+      "id": "E4",
+      "name": "子女当晚行踪核查",
+      "location": "kitchen",
+      "initial": false,
+      "summary": "长子徐峰和次女徐宁虽因遗产在晚饭时大吵，但均提供了行踪。",
+      "forensic": {
+        "alibi": "徐峰 20:30 起在机场候机飞往外地，21:50 已登机；徐宁 21:00–00:30 在小区物业监控及好友家中打牌，全程未回老宅。"
+      }
+    }
+  ],
+  "suspects": [
+    {
+      "id": "xu_feng",
+      "name": "徐峰",
+      "role": "长子（40岁）",
+      "avatar_color": "#3b82f6",
+      "initial_statement": "晚饭时我爸说要把老宅捐一半做公益，我气得摔门赶飞机了。但我绝对没害他！会不会是徐宁在红茶里下药了？",
+      "persona": "情绪化、互泼脏水，但无作案事实。",
+      "secrets": "吵架后很愧疚，确实坐 21:50 航班飞外地了。",
+      "lies": [],
+      "crack_evidence": [
+        "E1",
+        "E3"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "提到父亲今年刚给老宅换了气密性极好的双层静音窗，但好几年没清过烟囱了。"
+    },
+    {
+      "id": "xu_ning",
+      "name": "徐宁",
+      "role": "次女（35岁）",
+      "avatar_color": "#ec4899",
+      "initial_statement": "我泡完红茶 20:50 就出门去朋友家了，我爸怕冷，进书房前自己抱了一筐木炭说要试烧壁炉。哥你别血口喷人！",
+      "persona": "委屈激动，急于辩白。",
+      "secrets": "担心哥哥独吞遗产确实动过歪念头，但没实施任何伤害行为。",
+      "lies": [],
+      "crack_evidence": [
+        "E1",
+        "E3"
+      ],
+      "crack_min_hits": 1,
+      "confession_hint": "证实父亲当晚首次在换了密封窗的书房里自己生炭火并反锁房门。"
+    }
+  ]
+}

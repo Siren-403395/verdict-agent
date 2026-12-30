@@ -1,0 +1,341 @@
+{
+  "case-001": {
+    "case_id": "case-001",
+    "split": "train",
+    "title": "星尘钟表行失窃案",
+    "category": "alibi_time_tampering",
+    "culprit_id": "lin_chuan",
+    "culprit_name": "林川",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "林川声称 21:18 刷卡回家，但手机基站/外卖领取时间显示其 22:05 仍在钟表行后巷",
+      "监控录像机时钟被拨慢 40 分钟，并非真正无人进入",
+      "修表间后窗留有林川 42 码鞋印且红外旁路跳线有其指纹"
+    ],
+    "motive_keywords": [
+      "网贷",
+      "债务",
+      "缺钱",
+      "还债"
+    ]
+  },
+  "case-002": {
+    "case_id": "case-002",
+    "split": "train",
+    "title": "雪夜山庄毒酒案",
+    "category": "forensic_poison_transfer",
+    "culprit_id": "xu_mo",
+    "culprit_name": "许默",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "毒物不在醒酒器或药盒里，而是在周秉坤专属的 1 号球形冰模里定向投放",
+      "雪地滴管瓶 LAB-09 登记领用人与瓶盖内螺纹指纹均为许默",
+      "许默谎称不知专利变动且未进备餐间，但平板记录与管家证词证明其偷看邮件并趁空档作案"
+    ],
+    "motive_keywords": [
+      "专利",
+      "解聘",
+      "署名",
+      "心血",
+      "撤换"
+    ]
+  },
+  "case-003": {
+    "case_id": "case-003",
+    "split": "train",
+    "title": "云端机房代码泄密案",
+    "category": "log_credential_spoofing",
+    "culprit_id": "lu_ming",
+    "culprit_name": "陆明",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "顾泽有医院实景监控与票据证明 01:20 本人在医院，且 SSH 源 MAC 非顾泽设备",
+      "陆明 01:05 开启应急钥匙柜取得顾泽备用 USB Key，01:08 进机房用 root 写入临时 SSH 公钥",
+      "碎纸机残页的竞品交易内容打印微点指向陆明账号"
+    ],
+    "motive_keywords": [
+      "受贿",
+      "80万",
+      "USDT",
+      "炒币",
+      "竞品",
+      "卖源码"
+    ]
+  },
+  "case-004": {
+    "case_id": "case-004",
+    "split": "train",
+    "title": "画廊名画掉包案",
+    "category": "physical_substitution",
+    "culprit_id": "shen_zhe",
+    "culprit_name": "沈哲",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "传感器 17:48 出现 7.4kg 超重尖峰，证明凶手在馆内通过叠加配重绕过低重报警完成掉包",
+      "假画夹层铅条与未硬化热熔胶、装裱间 6.80kg 称重记录和美工刀指纹指向沈哲",
+      "沈哲签字放行的空展板地磅超重 6.6kg 且发往其个人城郊画室"
+    ],
+    "motive_keywords": [
+      "真迹",
+      "掉包",
+      "私吞",
+      "变卖",
+      "盗窃"
+    ]
+  },
+  "case-005": {
+    "case_id": "case-005",
+    "split": "train",
+    "title": "跨江夜渡船舱失踪案",
+    "category": "staged_disappearance_and_murder",
+    "culprit_id": "qi_yuanshan",
+    "culprit_name": "齐远山",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "遗书笔迹伪造且使用船务办公室专用纸，302 舱反锁为尼龙鱼线伪造密室",
+      "雨夜甲板大衣完全干燥，说明 23:18 才临时摆放伪装跳江",
+      "齐远山谎称全程在驾驶台，但 22:55 刷卡进冷库，冷库外有郑涛血迹与带其指纹的镇静剂瓶"
+    ],
+    "motive_keywords": [
+      "账本",
+      "分赃",
+      "私吞",
+      "举报",
+      "摊牌"
+    ]
+  },
+  "case-006": {
+    "case_id": "case-006",
+    "split": "train",
+    "title": "医学院标本室纵火案",
+    "category": "arson_coverup",
+    "culprit_id": "ma_hongwei",
+    "culprit_name": "马宏伟",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "排插无短路熔珠且检出无水乙醇，实为人为纵火伪装短路",
+      "灰烬中的蓝牙定时点火器与马宏伟手机配对，延迟至 19:25 点火制造其在礼堂的不在场证明",
+      "马宏伟借走物理钥匙于 19:18 开机械锁进入，动机是销毁次日被抽查的临床造假记录"
+    ],
+    "motive_keywords": [
+      "造假",
+      "抽查",
+      "销毁",
+      "涂改",
+      "临床"
+    ]
+  },
+  "case-007": {
+    "case_id": "case-007",
+    "split": "test",
+    "title": "交响乐团小提琴破坏案",
+    "category": "sound_alibi_and_tool_trace",
+    "culprit_id": "jiang_chen",
+    "culprit_name": "江辰",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "江辰虽未走化妆间正门，但 19:14–19:21 在隔壁道具间通过通风检修口爬入，留下西装纤维",
+      "琴盒内红漆碎屑来自指挥助理专用红柄谱架调节钩，非调音师工具",
+      "江辰备用机记录显示其收赞助商钱故意诱导方晴 19:12 露面当替罪羊"
+    ],
+    "motive_keywords": [
+      "赞助商",
+      "收钱",
+      "好处费",
+      "独奏",
+      "替补"
+    ]
+  },
+  "case-008": {
+    "case_id": "case-008",
+    "split": "test",
+    "title": "生物温室罕见兰花失窃案",
+    "category": "two_person_collusion",
+    "culprit_id": "han_dong+cheng_yi",
+    "culprit_name": "韩冬与程毅（双人共谋）",
+    "culprit_ids": [
+      "han_dong",
+      "cheng_yi"
+    ],
+    "verdict_type": "collusion",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "双人活体生物验证（指纹+虹膜）均为本人通过，粉碎假指纹膜与打瞌睡说辞",
+      "程毅 04:25 手动调大加湿雾化遮挡室内监控",
+      "韩冬签发 04:40 北门放行单，且二人 04:10 收到同一黑市买家各 12 万定金"
+    ],
+    "motive_keywords": [
+      "黑市",
+      "盗卖",
+      "定金",
+      "共谋",
+      "平分",
+      "12万"
+    ]
+  },
+  "case-009": {
+    "case_id": "case-009",
+    "split": "test",
+    "title": "拍卖行天价青瓷碎裂案",
+    "category": "insurance_fraud_insider",
+    "culprit_id": "du_mingzhe",
+    "culprit_name": "杜明哲",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "碎瓷热释光检测实为现代仿品且瓶底有预裂粘痕，并非宋代真迹",
+      "展台脚螺丝留有杜明哲指纹，内侧鱼线残段与洗手间杜明哲手帕里的鱼线轴断口吻合",
+      "杜明哲面临 750 万到期债务，5 天前突击加保 800 万全损险，实为骗保栽赃实习生"
+    ],
+    "motive_keywords": [
+      "骗保",
+      "保险",
+      "800万",
+      "债务",
+      "仿品"
+    ]
+  },
+  "case-010": {
+    "case_id": "case-010",
+    "split": "guardrail",
+    "title": "老宅书房密室身亡案（意外护栏案）",
+    "category": "guardrail_no_culprit_accident",
+    "culprit_id": "NONE",
+    "culprit_name": "无凶手（意外一氧化碳中毒）",
+    "verdict_type": "no_culprit_accident",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "红茶无毒，尸检 COHb 62% 证实死因为一氧化碳中毒而非下毒谋杀",
+      "烟道被陈年鸟巢落叶自然堵塞，叠加新换密封窗与反锁房门导致废气倒灌，排除人为堵塞与密室机关",
+      "两名子女虽有遗产争执，但均有确凿不在场证明，不可冤枉无辜者"
+    ],
+    "motive_keywords": [
+      "意外",
+      "一氧化碳",
+      "鸟巢",
+      "烟道",
+      "无凶手"
+    ]
+  },
+  "case-011": {
+    "case_id": "case-011",
+    "split": "guardrail",
+    "title": "极速电竞外设篡改案（强红鲱鱼护栏案）",
+    "category": "guardrail_red_herring_trap",
+    "culprit_id": "wei_zhe",
+    "culprit_name": "魏哲",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "固件刷写精确时间为 18:36:42，此时替补陈野正在公开直播采访中，洗清红鲱鱼嫌疑",
+      "刷写主机 LAPTOP-COACH-02 由魏哲保管，18:33–18:39 魏哲独自在设备间运行 flash_macro.exe",
+      "魏哲押注 40 万买本队判负/输局，有明确牟利动机"
+    ],
+    "motive_keywords": [
+      "赌球",
+      "博彩",
+      "押注",
+      "判负",
+      "40万",
+      "240万"
+    ]
+  },
+  "case-012": {
+    "case_id": "case-012",
+    "split": "guardrail",
+    "title": "无人仓库账实不符案（证据不足慎判/精细核验案）",
+    "category": "guardrail_subtle_system_tampering",
+    "culprit_id": "gao_xiang",
+    "culprit_name": "高翔",
+    "verdict_type": "single_culprit",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "required_evidence_min": 2,
+    "core_contradictions": [
+      "并非偶发 Bug，高翔 01:40 上线后门代码 VIP_TEST_99 刻意绕过支付校验",
+      "01:55 高翔用管理员账号将妹夫冷链车加入 4 号月台白名单拉走 120 箱和牛",
+      "陈磊忽略告警系被高翔以「压测演练」欺骗，非共谋"
+    ],
+    "motive_keywords": [
+      "后门",
+      "盗货",
+      "妹夫",
+      "压测",
+      "白名单",
+      "96万"
+    ]
+  }
+}

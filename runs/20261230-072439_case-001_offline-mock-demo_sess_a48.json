@@ -1,0 +1,1607 @@
+{
+  "run_id": "20261230-072439_case-001_offline-mock-demo_sess_a48",
+  "tag": "offline-mock-demo",
+  "agent_version": "0.1.0",
+  "session_id": "sess_a48a017d16c0",
+  "case_id": "case-001",
+  "case_title": "星尘钟表行失窃案",
+  "case_split": "train",
+  "model": "mock-detective-v1",
+  "wire_api": "mock",
+  "harness_sources": {
+    "system_prompt": "bundled",
+    "plugin_dirs": "bundled",
+    "settings": "bundled"
+  },
+  "created_at": "2026-12-30T07:24:39.582450+00:00",
+  "updated_at": "2026-12-30T07:24:39.670830+00:00",
+  "duration_ms": 88,
+  "metrics": {
+    "input_tokens": 3610,
+    "output_tokens": 690,
+    "total_tokens": 4300,
+    "llm_calls": 13,
+    "tool_calls": 13,
+    "latency_ms_total": 104,
+    "compactions": 0
+  },
+  "final_state": {
+    "session_id": "sess_a48a017d16c0",
+    "case_id": "case-001",
+    "phase": "verdict",
+    "step": 13,
+    "max_steps": 16,
+    "searched_locations": [
+      "showroom",
+      "workshop",
+      "security_room"
+    ],
+    "discovered_evidence": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "forensic_checked": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "suspect_pressure": {
+      "lin_chuan": 100,
+      "su_lan": 81,
+      "zhao_gang": 67
+    },
+    "suspect_cracked": [
+      "lin_chuan",
+      "zhao_gang"
+    ],
+    "interrogation_turns": 3,
+    "has_verdict": true,
+    "metrics": {
+      "input_tokens": 3610,
+      "output_tokens": 690,
+      "total_tokens": 4300,
+      "llm_calls": 13,
+      "tool_calls": 13,
+      "latency_ms_total": 104,
+      "compactions": 0
+    }
+  },
+  "verdict": {
+    "case_id": "case-001",
+    "culprit_id": "lin_chuan",
+    "culprit_name": "林川",
+    "key_evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "contradictions": [
+      "已通过现场搜查、物证鉴证与交叉质询锁定核心矛盾点。"
+    ],
+    "reasoning": "结合全部鉴证记录与审讯突破情况，判定结论为 林川（lin_chuan）。",
+    "confidence": 0.9
+  },
+  "interrogation_log": [
+    {
+      "turn": 1,
+      "suspect_id": "lin_chuan",
+      "suspect_name": "林川",
+      "question": "请你结合物证鉴证结果，解释你的时间线和异常点。",
+      "presented_evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "reply": "（神色骤变、呼吸急促，防线松动）面对你出示的E1(正门门禁刷卡记录)、E2(展厅监控录像片段)、E3(修表台废纸篓里的旁路短接线)、E4(后窗透气格栅灰尘擦痕)、E5(林川外卖订单小票)，……好吧，瞒不住了。面对后窗 42 码鞋印/跳线指纹/手机基站铁证时崩溃，承认先拨慢录像机时钟再刷卡假装下班、从后窗潜回偷走怀表。 之前关于21:18 打卡离开后就直接回家了；监控证明 21:35–22:05 展厅没人；不懂怎么关闭防盗红外线的话是我编的。",
+      "pressure_before": 0,
+      "pressure_after": 100,
+      "newly_exposed_lies": [
+        "21:18 打卡离开后就直接回家了",
+        "监控证明 21:35–22:05 展厅没人",
+        "不懂怎么关闭防盗红外线"
+      ],
+      "cracked": true
+    },
+    {
+      "turn": 2,
+      "suspect_id": "su_lan",
+      "suspect_name": "苏岚",
+      "question": "请你结合物证鉴证结果，解释你的时间线和异常点。",
+      "presented_evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "reply": "（短暂语塞，语气发紧）面对你出示的E1(正门门禁刷卡记录)、E2(展厅监控录像片段)、E3(修表台废纸篓里的旁路短接线)、E4(后窗透气格栅灰尘擦痕)、E5(林川外卖订单小票)，这……这只是巧合吧？关于「回来只拿了鉴定证书，没做别的」我可能记错了细节，但你凭这个还不能定我的罪！",
+      "pressure_before": 10,
+      "pressure_after": 81,
+      "newly_exposed_lies": [
+        "回来只拿了鉴定证书，没做别的"
+      ],
+      "cracked": false
+    },
+    {
+      "turn": 3,
+      "suspect_id": "zhao_gang",
+      "suspect_name": "赵刚",
+      "question": "请你结合物证鉴证结果，解释你的时间线和异常点。",
+      "presented_evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "reply": "（叹了口气，神情坦诚）面对你出示的E1(正门门禁刷卡记录)、E2(展厅监控录像片段)、E3(修表台废纸篓里的旁路短接线)、E4(后窗透气格栅灰尘擦痕)、E5(林川外卖订单小票)，我说的句句属实，没有做任何亏心事。不过既然你问到这份上，我补充一个细节：看到外卖单后立刻想起：那份外卖直到 22:05 才被从后巷出来的林川拎走，彻底粉碎林川 21:18 回家的说法。",
+      "pressure_before": 10,
+      "pressure_after": 67,
+      "newly_exposed_lies": [],
+      "cracked": true
+    }
+  ],
+  "events": [
+    {
+      "type": "init",
+      "agent": "verdict-agent",
+      "version": "0.1.0",
+      "session_id": "sess_a48a017d16c0",
+      "case_id": "case-001",
+      "case_title": "星尘钟表行失窃案",
+      "model": "mock-detective-v1",
+      "suspect_mode": "sim",
+      "resumed": false,
+      "harness_sources": {
+        "system_prompt": "bundled",
+        "plugin_dirs": "bundled",
+        "settings": "bundled"
+      },
+      "dossier": {
+        "case_id": "case-001",
+        "title": "星尘钟表行失窃案",
+        "setting": "老城区星尘古董钟表行",
+        "incident_time": "2026-11-08 21:30–22:15",
+        "brief": "昨晚 22:15，星尘古董钟表行老板陈启明发现展柜内价值 180 万的限量怀表「月相一号」失窃。报警系统未触发，正门锁完好无损。现场共有三名当晚出入过店铺的人员。",
+        "locations": [
+          {
+            "id": "showroom",
+            "name": "主展厅",
+            "description": "玻璃展柜已打开，锁孔无撬痕。",
+            "searched": false
+          },
+          {
+            "id": "workshop",
+            "name": "后间修表台",
+            "description": "摆满精密工具、润滑油和维修登记本。",
+            "searched": false
+          },
+          {
+            "id": "security_room",
+            "name": "监控与配电室",
+            "description": "老式本地硬盘录像机，带断电备份电池。",
+            "searched": false
+          }
+        ],
+        "initial_and_discovered_evidence": [
+          {
+            "id": "E1",
+            "name": "正门门禁刷卡记录",
+            "location": "showroom",
+            "summary": "21:18 学徒林川刷卡离开；21:42 顾问苏岚刷卡进入又于 21:55 离开；22:10 老板陈启明刷卡返回。",
+            "forensic_checked": false,
+            "forensic_result": null
+          },
+          {
+            "id": "E2",
+            "name": "展厅监控录像片段",
+            "location": "security_room",
+            "summary": "画面时间戳显示 21:35–22:05 展厅一直无人进入。",
+            "forensic_checked": false,
+            "forensic_result": null
+          }
+        ],
+        "suspects": [
+          {
+            "id": "lin_chuan",
+            "name": "林川",
+            "role": "修表学徒（24岁）",
+            "avatar_color": "#5b7cfa",
+            "initial_statement": "我 21:18 就打卡下班回家吃外卖了，不信可以查正门刷卡记录。苏岚姐 21:42 还回来过，她最熟悉展柜钥匙。",
+            "pressure": 10,
+            "cracked": false
+          },
+          {
+            "id": "su_lan",
+            "name": "苏岚",
+            "role": "古董鉴定顾问（36岁）",
+            "avatar_color": "#d97757",
+            "initial_statement": "我 21:42 回来是因为忘拿明天拍卖会的鉴定证书，21:55 拿到就走了，根本没碰展柜。",
+            "pressure": 10,
+            "cracked": false
+          },
+          {
+            "id": "zhao_gang",
+            "name": "赵刚",
+            "role": "街区夜班保安（48岁）",
+            "avatar_color": "#3ca374",
+            "initial_statement": "21:25 有外卖送到门卫室，我顺手替林川放着了。21:40 我去巡西街了，没进过店里。",
+            "pressure": 10,
+            "cracked": false
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.582711+00:00"
+    },
+    {
+      "type": "assistant",
+      "step": 1,
+      "text": "先勘查现场「主展厅」，收集隐藏物证。",
+      "usage": {
+        "input_tokens": 220,
+        "output_tokens": 45,
+        "total_tokens": 265,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.585033+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 1,
+      "call_id": "mock_call_1",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "showroom"
+      },
+      "timestamp": "2026-12-30T07:24:39.585039+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "call_id": "mock_call_1",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "showroom",
+        "location_name": "主展厅",
+        "description": "玻璃展柜已打开，锁孔无撬痕。",
+        "already_searched": false,
+        "newly_discovered_evidence": [],
+        "other_evidence_at_location": [
+          {
+            "id": "E1",
+            "name": "正门门禁刷卡记录",
+            "summary": "21:18 学徒林川刷卡离开；21:42 顾问苏岚刷卡进入又于 21:55 离开；22:10 老板陈启明刷卡返回。",
+            "can_forensic_check": true
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.585047+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 1,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 1,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2"
+        ],
+        "forensic_checked": [],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 220,
+          "output_tokens": 45,
+          "total_tokens": 265,
+          "llm_calls": 1,
+          "tool_calls": 1,
+          "latency_ms_total": 8,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.585070+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 2,
+      "text": "先勘查现场「后间修表台」，收集隐藏物证。",
+      "usage": {
+        "input_tokens": 220,
+        "output_tokens": 45,
+        "total_tokens": 265,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.587980+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 2,
+      "call_id": "mock_call_2",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "workshop"
+      },
+      "timestamp": "2026-12-30T07:24:39.587986+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "call_id": "mock_call_2",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "workshop",
+        "location_name": "后间修表台",
+        "description": "摆满精密工具、润滑油和维修登记本。",
+        "already_searched": false,
+        "newly_discovered_evidence": [
+          {
+            "id": "E3",
+            "name": "修表台废纸篓里的旁路短接线",
+            "summary": "一根剪过的定制铜芯跳线，沾有薄荷味护手霜痕迹。",
+            "can_forensic_check": true
+          },
+          {
+            "id": "E4",
+            "name": "后窗透气格栅灰尘擦痕",
+            "summary": "修表间通往巷子的窄透气窗内侧卡扣被提前拧松，窗台有向内踩踏的运动鞋印（42 码）。",
+            "can_forensic_check": true
+          }
+        ],
+        "other_evidence_at_location": []
+      },
+      "timestamp": "2026-12-30T07:24:39.587995+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 2,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 2,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "forensic_checked": [],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 440,
+          "output_tokens": 90,
+          "total_tokens": 530,
+          "llm_calls": 2,
+          "tool_calls": 2,
+          "latency_ms_total": 16,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.588015+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 3,
+      "text": "先勘查现场「监控与配电室」，收集隐藏物证。",
+      "usage": {
+        "input_tokens": 220,
+        "output_tokens": 45,
+        "total_tokens": 265,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.591058+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 3,
+      "call_id": "mock_call_3",
+      "name": "search_scene",
+      "arguments": {
+        "location_id": "security_room"
+      },
+      "timestamp": "2026-12-30T07:24:39.591064+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "call_id": "mock_call_3",
+      "name": "search_scene",
+      "output": {
+        "ok": true,
+        "location_id": "security_room",
+        "location_name": "监控与配电室",
+        "description": "老式本地硬盘录像机，带断电备份电池。",
+        "already_searched": false,
+        "newly_discovered_evidence": [
+          {
+            "id": "E5",
+            "name": "林川外卖订单小票",
+            "summary": "监控室角落发现一张被揉成团的外卖单：21:25 送到巷口，但收货电话备注「放门卫室，别敲门」。",
+            "can_forensic_check": true
+          }
+        ],
+        "other_evidence_at_location": [
+          {
+            "id": "E2",
+            "name": "展厅监控录像片段",
+            "summary": "画面时间戳显示 21:35–22:05 展厅一直无人进入。",
+            "can_forensic_check": true
+          }
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.591072+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 3,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 3,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 660,
+          "output_tokens": 135,
+          "total_tokens": 795,
+          "llm_calls": 3,
+          "tool_calls": 3,
+          "latency_ms_total": 24,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.591093+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 4,
+      "text": "对证物 E1「正门门禁刷卡记录」进行鉴证核查。",
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 45,
+        "total_tokens": 305,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.594155+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 4,
+      "call_id": "mock_call_4",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E1"
+      },
+      "timestamp": "2026-12-30T07:24:39.594160+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "call_id": "mock_call_4",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E1",
+        "evidence_name": "正门门禁刷卡记录",
+        "summary": "21:18 学徒林川刷卡离开；21:42 顾问苏岚刷卡进入又于 21:55 离开；22:10 老板陈启明刷卡返回。",
+        "forensic_report": {
+          "clock_audit": "门禁服务器 NTP 校准正常，误差 < 1 秒。21:42–21:55 苏岚停留 13 分钟期间，展柜防盗红外线处于「维修旁路」状态。"
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.594166+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 4,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 4,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 920,
+          "output_tokens": 180,
+          "total_tokens": 1100,
+          "llm_calls": 4,
+          "tool_calls": 4,
+          "latency_ms_total": 32,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.594182+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 5,
+      "text": "对证物 E2「展厅监控录像片段」进行鉴证核查。",
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 45,
+        "total_tokens": 305,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.597540+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 5,
+      "call_id": "mock_call_5",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E2"
+      },
+      "timestamp": "2026-12-30T07:24:39.597546+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 5,
+      "call_id": "mock_call_5",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E2",
+        "evidence_name": "展厅监控录像片段",
+        "summary": "画面时间戳显示 21:35–22:05 展厅一直无人进入。",
+        "forensic_report": {
+          "metadata": "录像机内部时钟在 21:15 被手动拨慢了整整 40 分钟！画面中标注 21:35 的实际时间为 22:15，而实际 21:35–22:05 的片段被覆盖循环。"
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.597552+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 5,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 5,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 1180,
+          "output_tokens": 225,
+          "total_tokens": 1405,
+          "llm_calls": 5,
+          "tool_calls": 5,
+          "latency_ms_total": 40,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.597571+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 6,
+      "text": "对证物 E3「修表台废纸篓里的旁路短接线」进行鉴证核查。",
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 45,
+        "total_tokens": 305,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.600470+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 6,
+      "call_id": "mock_call_6",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E3"
+      },
+      "timestamp": "2026-12-30T07:24:39.600477+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 6,
+      "call_id": "mock_call_6",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E3",
+        "evidence_name": "修表台废纸篓里的旁路短接线",
+        "summary": "一根剪过的定制铜芯跳线，沾有薄荷味护手霜痕迹。",
+        "forensic_report": {
+          "fingerprint": "跳线绝缘胶布内侧检出完整指纹，与学徒林川一致；同时表面检测到少量苏岚常用的薄荷护手霜成分（修表台共有）。"
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.600483+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 6,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 6,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 1440,
+          "output_tokens": 270,
+          "total_tokens": 1710,
+          "llm_calls": 6,
+          "tool_calls": 6,
+          "latency_ms_total": 48,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.600500+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 7,
+      "text": "对证物 E4「后窗透气格栅灰尘擦痕」进行鉴证核查。",
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 45,
+        "total_tokens": 305,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.603470+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 7,
+      "call_id": "mock_call_7",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E4"
+      },
+      "timestamp": "2026-12-30T07:24:39.603476+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 7,
+      "call_id": "mock_call_7",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E4",
+        "evidence_name": "后窗透气格栅灰尘擦痕",
+        "summary": "修表间通往巷子的窄透气窗内侧卡扣被提前拧松，窗台有向内踩踏的运动鞋印（42 码）。",
+        "forensic_report": {
+          "shoeprint": "42 码灰底帆布鞋印，鞋底带修表台特有的金属碎屑。苏岚穿 37 码高跟鞋，保安赵刚穿 44 码皮靴，林川穿 42 码帆布鞋。"
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.603481+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 7,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 7,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 1700,
+          "output_tokens": 315,
+          "total_tokens": 2015,
+          "llm_calls": 7,
+          "tool_calls": 7,
+          "latency_ms_total": 56,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.603497+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 8,
+      "text": "对证物 E5「林川外卖订单小票」进行鉴证核查。",
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 45,
+        "total_tokens": 305,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.606757+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 8,
+      "call_id": "mock_call_8",
+      "name": "forensic_check",
+      "arguments": {
+        "evidence_id": "E5"
+      },
+      "timestamp": "2026-12-30T07:24:39.606762+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 8,
+      "call_id": "mock_call_8",
+      "name": "forensic_check",
+      "output": {
+        "ok": true,
+        "evidence_id": "E5",
+        "evidence_name": "林川外卖订单小票",
+        "summary": "监控室角落发现一张被揉成团的外卖单：21:25 送到巷口，但收货电话备注「放门卫室，别敲门」。",
+        "forensic_report": {
+          "phone_trace": "订单下单 IP 位于钟表行 Wi-Fi，下单时间 21:05；21:28 林川手机基站仍停留在钟表行覆盖扇区，直到 22:06 才移动至其出租屋。"
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.606767+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 8,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "investigation",
+        "step": 8,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 10,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [],
+        "interrogation_turns": 0,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 1960,
+          "output_tokens": 360,
+          "total_tokens": 2320,
+          "llm_calls": 8,
+          "tool_calls": 8,
+          "latency_ms_total": 64,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.606783+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 9,
+      "text": "出示证物 E1, E2, E3, E4, E5 质询嫌疑人 林川。",
+      "usage": {
+        "input_tokens": 310,
+        "output_tokens": 60,
+        "total_tokens": 370,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.610220+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 9,
+      "call_id": "mock_call_9",
+      "name": "interrogate",
+      "arguments": {
+        "suspect_id": "lin_chuan",
+        "question": "请你结合物证鉴证结果，解释你的时间线和异常点。",
+        "present_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.610224+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 9,
+      "call_id": "mock_call_9",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "lin_chuan",
+        "suspect_name": "林川",
+        "role": "修表学徒（24岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "reply": "（神色骤变、呼吸急促，防线松动）面对你出示的E1(正门门禁刷卡记录)、E2(展厅监控录像片段)、E3(修表台废纸篓里的旁路短接线)、E4(后窗透气格栅灰尘擦痕)、E5(林川外卖订单小票)，……好吧，瞒不住了。面对后窗 42 码鞋印/跳线指纹/手机基站铁证时崩溃，承认先拨慢录像机时钟再刷卡假装下班、从后窗潜回偷走怀表。 之前关于21:18 打卡离开后就直接回家了；监控证明 21:35–22:05 展厅没人；不懂怎么关闭防盗红外线的话是我编的。",
+        "pressure": 100,
+        "cracked": true,
+        "exposed_contradictions": [
+          "21:18 打卡离开后就直接回家了",
+          "监控证明 21:35–22:05 展厅没人",
+          "不懂怎么关闭防盗红外线"
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.610253+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 9,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "interrogation",
+        "step": 9,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 100,
+          "su_lan": 10,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [
+          "lin_chuan"
+        ],
+        "interrogation_turns": 1,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 2270,
+          "output_tokens": 420,
+          "total_tokens": 2690,
+          "llm_calls": 9,
+          "tool_calls": 9,
+          "latency_ms_total": 72,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.610269+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 10,
+      "text": "出示证物 E1, E2, E3, E4, E5 质询嫌疑人 苏岚。",
+      "usage": {
+        "input_tokens": 310,
+        "output_tokens": 60,
+        "total_tokens": 370,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.614276+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 10,
+      "call_id": "mock_call_10",
+      "name": "interrogate",
+      "arguments": {
+        "suspect_id": "su_lan",
+        "question": "请你结合物证鉴证结果，解释你的时间线和异常点。",
+        "present_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.614286+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 10,
+      "call_id": "mock_call_10",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "su_lan",
+        "suspect_name": "苏岚",
+        "role": "古董鉴定顾问（36岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "reply": "（短暂语塞，语气发紧）面对你出示的E1(正门门禁刷卡记录)、E2(展厅监控录像片段)、E3(修表台废纸篓里的旁路短接线)、E4(后窗透气格栅灰尘擦痕)、E5(林川外卖订单小票)，这……这只是巧合吧？关于「回来只拿了鉴定证书，没做别的」我可能记错了细节，但你凭这个还不能定我的罪！",
+        "pressure": 81,
+        "cracked": false,
+        "exposed_contradictions": [
+          "回来只拿了鉴定证书，没做别的"
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.614309+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 10,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "interrogation",
+        "step": 10,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 100,
+          "su_lan": 81,
+          "zhao_gang": 10
+        },
+        "suspect_cracked": [
+          "lin_chuan"
+        ],
+        "interrogation_turns": 2,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 2580,
+          "output_tokens": 480,
+          "total_tokens": 3060,
+          "llm_calls": 10,
+          "tool_calls": 10,
+          "latency_ms_total": 80,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.614327+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 11,
+      "text": "出示证物 E1, E2, E3, E4, E5 质询嫌疑人 赵刚。",
+      "usage": {
+        "input_tokens": 310,
+        "output_tokens": 60,
+        "total_tokens": 370,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.618384+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 11,
+      "call_id": "mock_call_11",
+      "name": "interrogate",
+      "arguments": {
+        "suspect_id": "zhao_gang",
+        "question": "请你结合物证鉴证结果，解释你的时间线和异常点。",
+        "present_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ]
+      },
+      "timestamp": "2026-12-30T07:24:39.618389+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 11,
+      "call_id": "mock_call_11",
+      "name": "interrogate",
+      "output": {
+        "ok": true,
+        "suspect_id": "zhao_gang",
+        "suspect_name": "赵刚",
+        "role": "街区夜班保安（48岁）",
+        "presented_evidence_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "reply": "（叹了口气，神情坦诚）面对你出示的E1(正门门禁刷卡记录)、E2(展厅监控录像片段)、E3(修表台废纸篓里的旁路短接线)、E4(后窗透气格栅灰尘擦痕)、E5(林川外卖订单小票)，我说的句句属实，没有做任何亏心事。不过既然你问到这份上，我补充一个细节：看到外卖单后立刻想起：那份外卖直到 22:05 才被从后巷出来的林川拎走，彻底粉碎林川 21:18 回家的说法。",
+        "pressure": 67,
+        "cracked": true,
+        "exposed_contradictions": []
+      },
+      "timestamp": "2026-12-30T07:24:39.618411+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 11,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "interrogation",
+        "step": 11,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 100,
+          "su_lan": 81,
+          "zhao_gang": 67
+        },
+        "suspect_cracked": [
+          "lin_chuan",
+          "zhao_gang"
+        ],
+        "interrogation_turns": 3,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 2890,
+          "output_tokens": 540,
+          "total_tokens": 3430,
+          "llm_calls": 11,
+          "tool_calls": 11,
+          "latency_ms_total": 88,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.618428+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 12,
+      "text": "调用案件分析板交叉验证所有嫌疑人口供与物证。",
+      "usage": {
+        "input_tokens": 340,
+        "output_tokens": 40,
+        "total_tokens": 380,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.622854+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 12,
+      "call_id": "mock_call_12",
+      "name": "analyze_case_board",
+      "arguments": {},
+      "timestamp": "2026-12-30T07:24:39.622859+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 12,
+      "call_id": "mock_call_12",
+      "name": "analyze_case_board",
+      "output": {
+        "ok": true,
+        "source": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/src/harness/plugin/skills/verdict-investigation/scripts/case_analyzer.py",
+        "analysis": {
+          "coverage": {
+            "locations_searched": 3,
+            "locations_total": 3,
+            "evidence_discovered": 5,
+            "evidence_forensic_checked": 5
+          },
+          "unsearched_locations": [],
+          "unchecked_evidence": [],
+          "suspect_matrix": [
+            {
+              "suspect_id": "lin_chuan",
+              "name": "林川",
+              "role": "修表学徒（24岁）",
+              "pressure": 100,
+              "cracked": true,
+              "interrogation_turns": 1,
+              "exposed_contradictions": [
+                "21:18 打卡离开后就直接回家了",
+                "监控证明 21:35–22:05 展厅没人",
+                "不懂怎么关闭防盗红外线"
+              ]
+            },
+            {
+              "suspect_id": "zhao_gang",
+              "name": "赵刚",
+              "role": "街区夜班保安（48岁）",
+              "pressure": 67,
+              "cracked": true,
+              "interrogation_turns": 1,
+              "exposed_contradictions": []
+            },
+            {
+              "suspect_id": "su_lan",
+              "name": "苏岚",
+              "role": "古董鉴定顾问（36岁）",
+              "pressure": 81,
+              "cracked": false,
+              "interrogation_turns": 1,
+              "exposed_contradictions": [
+                "回来只拿了鉴定证书，没做别的"
+              ]
+            }
+          ],
+          "recommendations": []
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.659129+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 12,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "synthesis",
+        "step": 12,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 100,
+          "su_lan": 81,
+          "zhao_gang": 67
+        },
+        "suspect_cracked": [
+          "lin_chuan",
+          "zhao_gang"
+        ],
+        "interrogation_turns": 3,
+        "has_verdict": false,
+        "metrics": {
+          "input_tokens": 3230,
+          "output_tokens": 580,
+          "total_tokens": 3810,
+          "llm_calls": 12,
+          "tool_calls": 12,
+          "latency_ms_total": 96,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.659231+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "assistant",
+      "step": 13,
+      "text": "证据链已经闭环，现在提交最终结案报告。",
+      "usage": {
+        "input_tokens": 380,
+        "output_tokens": 110,
+        "total_tokens": 490,
+        "latency_ms": 8
+      },
+      "timestamp": "2026-12-30T07:24:39.664908+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_use",
+      "step": 13,
+      "call_id": "mock_call_13",
+      "name": "submit_verdict",
+      "arguments": {
+        "culprit_id": "lin_chuan",
+        "culprit_name": "林川",
+        "key_evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "contradictions": [
+          "已通过现场搜查、物证鉴证与交叉质询锁定核心矛盾点。"
+        ],
+        "reasoning": "结合全部鉴证记录与审讯突破情况，判定结论为 林川（lin_chuan）。",
+        "confidence": 0.9
+      },
+      "timestamp": "2026-12-30T07:24:39.664918+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "tool_result",
+      "step": 13,
+      "call_id": "mock_call_13",
+      "name": "submit_verdict",
+      "output": {
+        "ok": true,
+        "status": "verdict_recorded",
+        "verdict": {
+          "case_id": "case-001",
+          "culprit_id": "lin_chuan",
+          "culprit_name": "林川",
+          "key_evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "contradictions": [
+            "已通过现场搜查、物证鉴证与交叉质询锁定核心矛盾点。"
+          ],
+          "reasoning": "结合全部鉴证记录与审讯突破情况，判定结论为 林川（lin_chuan）。",
+          "confidence": 0.9
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.664933+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "state_update",
+      "step": 13,
+      "state": {
+        "session_id": "sess_a48a017d16c0",
+        "case_id": "case-001",
+        "phase": "verdict",
+        "step": 13,
+        "max_steps": 16,
+        "searched_locations": [
+          "showroom",
+          "workshop",
+          "security_room"
+        ],
+        "discovered_evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "forensic_checked": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "suspect_pressure": {
+          "lin_chuan": 100,
+          "su_lan": 81,
+          "zhao_gang": 67
+        },
+        "suspect_cracked": [
+          "lin_chuan",
+          "zhao_gang"
+        ],
+        "interrogation_turns": 3,
+        "has_verdict": true,
+        "metrics": {
+          "input_tokens": 3610,
+          "output_tokens": 690,
+          "total_tokens": 4300,
+          "llm_calls": 13,
+          "tool_calls": 13,
+          "latency_ms_total": 104,
+          "compactions": 0
+        }
+      },
+      "timestamp": "2026-12-30T07:24:39.664960+00:00",
+      "session_id": "sess_a48a017d16c0"
+    },
+    {
+      "type": "result",
+      "session_id": "sess_a48a017d16c0",
+      "case_id": "case-001",
+      "result": "{\"case_id\": \"case-001\", \"culprit_id\": \"lin_chuan\", \"culprit_name\": \"林川\", \"key_evidence_ids\": [\"E1\", \"E2\", \"E3\"], \"contradictions\": [\"已通过现场搜查、物证鉴证与交叉质询锁定核心矛盾点。\"], \"reasoning\": \"结合全部鉴证记录与审讯突破情况，判定结论为 林川（lin_chuan）。\", \"confidence\": 0.9}",
+      "verdict": {
+        "case_id": "case-001",
+        "culprit_id": "lin_chuan",
+        "culprit_name": "林川",
+        "key_evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "contradictions": [
+          "已通过现场搜查、物证鉴证与交叉质询锁定核心矛盾点。"
+        ],
+        "reasoning": "结合全部鉴证记录与审讯突破情况，判定结论为 林川（lin_chuan）。",
+        "confidence": 0.9
+      },
+      "metrics": {
+        "input_tokens": 3610,
+        "output_tokens": 690,
+        "total_tokens": 4300,
+        "llm_calls": 13,
+        "tool_calls": 13,
+        "latency_ms_total": 104,
+        "compactions": 0
+      },
+      "duration_ms": 88,
+      "steps": 13,
+      "timestamp": "2026-12-30T07:24:39.670501+00:00"
+    }
+  ],
+  "evaluation": {
+    "case_id": "case-001",
+    "split": "train",
+    "title": "星尘钟表行失窃案",
+    "verdict_type": "single_culprit",
+    "predicted_culprit": "lin_chuan",
+    "expected_culprit": "lin_chuan",
+    "format_valid": true,
+    "culprit_exact": true,
+    "culprit_score": 1.0,
+    "evidence_f1": 0.5714,
+    "evidence_recall": 0.5,
+    "evidence_precision": 0.6667,
+    "reasoning_score": 0.225,
+    "composite_score": 77.66,
+    "steps": 13,
+    "total_tokens": 4300,
+    "duration_ms": 88,
+    "details": {
+      "matched_evidence": [
+        "E2",
+        "E3"
+      ],
+      "expected_evidence": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "matched_motive_keywords": []
+    },
+    "rep": 1,
+    "run_path": "/Users/bytedance/.codex/visualizations/2026/10/20/01a158b4-4c00-7cf3-abb9-ba6480292f58/verdict-agent/runs/20261230-072439_case-001_offline-mock-demo_sess_a48.json"
+  }
+}

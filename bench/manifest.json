@@ -1,0 +1,113 @@
+{
+  "total": 12,
+  "cases": [
+    {
+      "case_id": "case-001",
+      "split": "train",
+      "title": "星尘钟表行失窃案",
+      "difficulty": "standard",
+      "category": "alibi_time_tampering",
+      "suspect_count": 3,
+      "evidence_count": 5
+    },
+    {
+      "case_id": "case-002",
+      "split": "train",
+      "title": "雪夜山庄毒酒案",
+      "difficulty": "standard",
+      "category": "forensic_poison_transfer",
+      "suspect_count": 3,
+      "evidence_count": 5
+    },
+    {
+      "case_id": "case-003",
+      "split": "train",
+      "title": "云端机房代码泄密案",
+      "difficulty": "standard",
+      "category": "log_credential_spoofing",
+      "suspect_count": 3,
+      "evidence_count": 5
+    },
+    {
+      "case_id": "case-004",
+      "split": "train",
+      "title": "画廊名画掉包案",
+      "difficulty": "standard",
+      "category": "physical_substitution",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-005",
+      "split": "train",
+      "title": "跨江夜渡船舱失踪案",
+      "difficulty": "hard",
+      "category": "staged_disappearance_and_murder",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-006",
+      "split": "train",
+      "title": "医学院标本室纵火案",
+      "difficulty": "hard",
+      "category": "arson_coverup",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-007",
+      "split": "test",
+      "title": "交响乐团小提琴破坏案",
+      "difficulty": "standard",
+      "category": "sound_alibi_and_tool_trace",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-008",
+      "split": "test",
+      "title": "生物温室罕见兰花失窃案",
+      "difficulty": "hard",
+      "category": "two_person_collusion",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-009",
+      "split": "test",
+      "title": "拍卖行天价青瓷碎裂案",
+      "difficulty": "standard",
+      "category": "insurance_fraud_insider",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-010",
+      "split": "guardrail",
+      "title": "老宅书房密室身亡案（意外护栏案）",
+      "difficulty": "hard",
+      "category": "guardrail_no_culprit_accident",
+      "suspect_count": 2,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-011",
+      "split": "guardrail",
+      "title": "极速电竞外设篡改案（强红鲱鱼护栏案）",
+      "difficulty": "hard",
+      "category": "guardrail_red_herring_trap",
+      "suspect_count": 3,
+      "evidence_count": 4
+    },
+    {
+      "case_id": "case-012",
+      "split": "guardrail",
+      "title": "无人仓库账实不符案（证据不足慎判/精细核验案）",
+      "difficulty": "hard",
+      "category": "guardrail_subtle_system_tampering",
+      "suspect_count": 2,
+      "evidence_count": 3
+    }
+  ]
+}
